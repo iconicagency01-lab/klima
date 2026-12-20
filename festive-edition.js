@@ -8,7 +8,6 @@
   var body=document.body;
   body.classList.add(mode==='christmas'?'klima-festive':'klima-newyear');
   var festiveLogo='https://res.cloudinary.com/bba7rzw5/image/upload/v1796840695/white_fetive_logo.svg';
-  var productPhoto='https://res.cloudinary.com/bba7rzw5/image/upload/v1796821859/festive_product_image.jpg';
   var heroPhoto='https://res.cloudinary.com/bba7rzw5/image/upload/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png';
 
   /* Keep the white seasonal mark on the same dark header before and after scroll. */
@@ -18,7 +17,7 @@
   syncHeader();window.addEventListener('scroll',syncHeader,{passive:true});
 
   var bar=document.createElement('div');bar.id='klima-campaign-bar';
-  bar.textContent=mode==='christmas'?'Édition limitée des fêtes · Cannelle & vanille':'Édition limitée de fin d’année · Cannelle & vanille';
+  bar.textContent=mode==='christmas'?'ÉDITION LIMITÉE DES FÊTES':'ÉDITION LIMITÉE DE FIN D’ANNÉE';
   body.insertBefore(bar,body.firstChild);
 
   if(mode==='christmas'){
@@ -35,24 +34,10 @@
     if(hero2){var title2=hero2.querySelector('.hero__title');if(title2)title2.innerHTML='Une nouvelle année.<br>Des mots à <em>offrir.</em>';var lead2=hero2.querySelector('.hero__content .lead');if(lead2)lead2.textContent='Commencez l’année avec un message qui ne ressemble à aucun autre.';}
   }
 
-  var scentText='Édition limitée : une fragrance chaleureuse de cannelle & vanille, proposée sur toutes les bougies de cette collection.';
-  var subtitle=document.querySelector('.scent-subtitle');if(subtitle)subtitle.textContent='Édition limitée · Cannelle & vanille.';
-  var mention=document.querySelector('.scent-mention');if(mention)mention.textContent=scentText;
-  var scentBlock=document.querySelector('.scent-block');
-  if(scentBlock)scentBlock.innerHTML='<strong>Fragrance de l’édition limitée.</strong> Cannelle & vanille — la même fragrance chaleureuse sur toutes les bougies de cette édition.';
-  document.querySelectorAll('.scent-mention,.scent-subtitle').forEach(function(el){el.textContent=scentText;});
-
-  var productImage=document.getElementById('productImage');
-  if(productImage){
-    var productLayout=productImage.closest('.product-layout');
-    if(productLayout&&!productLayout.parentElement.querySelector('.klima-seasonal-gallery')){
-      var extra=document.createElement('img');extra.className='klima-seasonal-gallery';extra.src=productPhoto;extra.alt='Bougie KLIMA dans son emballage de l’édition limitée';extra.loading='lazy';productLayout.insertAdjacentElement('afterend',extra);
-    }
-  }
   var grid=document.querySelector('.collection__grid');
   if(grid&&!document.querySelector('.klima-seasonal-intro')){
     var intro=document.createElement('section');intro.className='klima-seasonal-intro';
-    intro.innerHTML='<div class="klima-seasonal-intro__copy"><span class="klima-seasonal-intro__eyebrow">L’édition limitée des fêtes</span><h2>Vos messages, habillés pour les fêtes.</h2><p>Toutes vos bougies préférées, réunies autour d’une fragrance exclusive de cannelle & vanille et d’un emballage spécial fêtes. Chaque bougie conserve son propre message caché.</p><button class="klima-gift-secret" type="button" aria-expanded="false">Un petit détail à découvrir</button><div class="klima-secret-note" aria-live="polite">Le plus beau des cadeaux reste le message que vous avez choisi de cacher.</div></div><img src="'+productPhoto+'" alt="Bougie KLIMA et emballage de l’édition festive" loading="lazy">';
+    intro.innerHTML='<div class="klima-seasonal-intro__copy"><span class="klima-seasonal-intro__eyebrow">L’édition limitée des fêtes</span><h2>Vos messages, habillés pour les fêtes.</h2><p>Retrouvez vos bougies KLIMA préférées dans leur emballage spécial fêtes. Chaque bougie conserve son propre message caché, à découvrir au fil de la flamme.</p><button class="klima-gift-secret" type="button" aria-expanded="false">Un petit détail à découvrir</button><div class="klima-secret-note" aria-live="polite">Le plus beau des cadeaux reste le message que vous avez choisi de cacher.</div></div>';
     grid.parentElement.insertBefore(intro,grid);
     var reveal=intro.querySelector('.klima-gift-secret'),note=intro.querySelector('.klima-secret-note');
     reveal.addEventListener('click',function(){var open=note.classList.toggle('is-visible');reveal.setAttribute('aria-expanded',String(open));reveal.textContent=open?'Refermer ce petit secret':'Un petit détail à découvrir';});
