@@ -106,3 +106,10 @@ body.klima-festive .klima-seasonal-intro img,body.klima-newyear .klima-seasonal-
  body.klima-festive .header,body.klima-newyear .header{top:32px}
  body.klima-festive .header.campaign-scrolled,body.klima-newyear .header.campaign-scrolled{top:0}
 }
+
+/* Final sizing pass */
+body.klima-festive .pcard__media img,body.klima-newyear .pcard__media img{padding:0;background:transparent}
+body.klima-festive .footer__logo,body.klima-newyear .footer__logo{height:32px;filter:none}
+@media(min-width:721px){
+ body.klima-festive .header .logo img,body.klima-newyear .header .logo img{height:60px;max-width:240px}
+}
