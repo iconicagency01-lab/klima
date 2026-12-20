@@ -54,3 +54,7 @@ body.klima-newyear .hero__overlay{background:linear-gradient(90deg,rgba(20,28,23
  .klima-seasonal-intro img{height:210px;grid-row:1}
 }
 @media(prefers-reduced-motion:reduce){#klima-campaign-bar{scroll-behavior:auto}}
+
+body.klima-festive:not(:has(.hero)) .header .logo img,body.klima-newyear:not(:has(.hero)) .header .logo img{filter:brightness(0)}
+body.klima-festive .header.is-scrolled .logo img,body.klima-newyear .header.is-scrolled .logo img{filter:brightness(0)}
+body.klima-festive .footer__logo,body.klima-newyear .footer__logo{filter:brightness(0)}
