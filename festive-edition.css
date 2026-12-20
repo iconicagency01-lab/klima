@@ -58,3 +58,51 @@ body.klima-newyear .hero__overlay{background:linear-gradient(90deg,rgba(20,28,23
 body.klima-festive:not(:has(.hero)) .header .logo img,body.klima-newyear:not(:has(.hero)) .header .logo img{filter:brightness(0)}
 body.klima-festive .header.is-scrolled .logo img,body.klima-newyear .header.is-scrolled .logo img{filter:brightness(0)}
 body.klima-festive .footer__logo,body.klima-newyear .footer__logo{filter:brightness(0)}
+
+/* Seasonal refinement: editorial announcement, consistent logo, full product framing */
+#klima-campaign-bar{
+  position:relative;inset:auto;z-index:60;min-height:0;padding:9px 16px;
+  background:#741D2A;color:#F5EFE3;text-align:center;
+  font:500 10px/1.4 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;
+}
+#klima-campaign-bar::before,#klima-campaign-bar::after{content:"✦";color:#C9A66B;margin:0 12px;font-size:10px}
+body.klima-newyear #klima-campaign-bar{background:#173D30}
+body.klima-festive .header,body.klima-newyear .header{
+  top:34px;background:#741D2A!important;border-bottom:1px solid rgba(201,166,107,.28);
+  backdrop-filter:none;transition:top .25s ease;
+}
+body.klima-newyear .header{background:#173D30!important}
+body.klima-festive .header.campaign-scrolled,body.klima-newyear .header.campaign-scrolled{top:0}
+body.klima-festive .header .logo img,body.klima-newyear .header .logo img{
+  height:56px;width:auto;max-width:220px;filter:none!important;opacity:1;
+}
+body.klima-festive .header .nav a,body.klima-newyear .header .nav a,
+body.klima-festive .header .icon-btn,body.klima-newyear .header .icon-btn{color:#F5EFE3!important}
+body.klima-festive .header .logo img,body.klima-newyear .header .logo img{object-fit:contain}
+body.klima-festive .header__inner,body.klima-newyear .header__inner{height:88px}
+body.klima-festive .footer__logo,body.klima-newyear .footer__logo{height:44px;width:auto;filter:none}
+body.klima-festive .pcard__media,body.klima-newyear .pcard__media{
+  aspect-ratio:4/5;background:#F2E9DE;border-radius:4px;overflow:hidden;
+}
+body.klima-festive .pcard__media img,body.klima-newyear .pcard__media img{
+  width:100%;height:100%;object-fit:contain;padding:5%;transform:none!important;
+}
+body.klima-festive .pcard__media img:hover,body.klima-newyear .pcard__media img:hover{transform:none!important}
+body.klima-festive .klima-seasonal-intro img,body.klima-newyear .klima-seasonal-intro img{
+  height:auto;max-height:320px;object-fit:contain;background:#F7F1E8;padding:8px;
+}
+.klima-seasonal-gallery{max-height:none;object-fit:contain;background:#F7F1E8;padding:12px}
+.klima-secret-trigger{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:8px;border:0;background:transparent;color:#C9A66B;cursor:pointer;font-size:15px;vertical-align:middle}
+.klima-secret-trigger:focus-visible{outline:2px solid #C9A66B;outline-offset:3px}
+.klima-secret-note{display:none;margin-top:10px;color:#8B6B46;font-size:.78rem;letter-spacing:.02em}
+.klima-secret-note.is-visible{display:block;animation:klimaFade .35s ease}
+.klima-gift-secret{display:block;margin-top:8px;border:0;background:transparent;color:#8A6740;text-decoration:underline;text-decoration-style:dotted;font-size:.76rem;cursor:pointer}
+@keyframes klimaFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){
+ body.klima-festive .header__inner,body.klima-newyear .header__inner{height:72px}
+ body.klima-festive .header .logo img,body.klima-newyear .header .logo img{height:46px;max-width:180px}
+ #klima-campaign-bar{font-size:9px;letter-spacing:.1em;padding:8px 10px}
+ #klima-campaign-bar::before,#klima-campaign-bar::after{margin:0 6px}
+ body.klima-festive .header,body.klima-newyear .header{top:32px}
+ body.klima-festive .header.campaign-scrolled,body.klima-newyear .header.campaign-scrolled{top:0}
+}
