@@ -191,3 +191,25 @@ body.klima-festive:not(:has(.hero)) .header .nav a,
 body.klima-newyear:not(:has(.hero)) .header .nav a,
 body.klima-festive:not(:has(.hero)) .header .icon-btn,
 body.klima-newyear:not(:has(.hero)) .header .icon-btn{color:#fff!important;}
+
+
+/* Restore the original collection-card image scale and crop during the festive edition. */
+body.klima-festive .pcard__media,
+body.klima-newyear .pcard__media{
+  aspect-ratio:1/1.1;
+  background:var(--pink-light);
+  overflow:hidden;
+}
+body.klima-festive .pcard__media img,
+body.klima-newyear .pcard__media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  padding:0;
+  background:transparent;
+  transform:none;
+}
+body.klima-festive .pcard:hover .pcard__media img,
+body.klima-newyear .pcard:hover .pcard__media img{
+  transform:scale(1.03);
+}
