@@ -40,14 +40,6 @@
     intro.innerHTML='<div class="klima-seasonal-intro__copy"><span class="klima-seasonal-intro__eyebrow">L’édition limitée des fêtes</span><h2>Vos messages, habillés pour les fêtes.</h2><p>Retrouvez vos bougies KLIMA préférées dans leur emballage spécial fêtes. Chaque bougie conserve son propre message caché, à découvrir au fil de la flamme.</p></div>';
     grid.parentElement.insertBefore(intro,grid);
   }
-  /* A second small Easter egg lives in the footer and works by keyboard or touch. */
-  document.querySelectorAll('.footer__about').forEach(function(el){
-    if(el.querySelector('.klima-secret-trigger'))return;
-    var trigger=document.createElement('button');trigger.type='button';trigger.className='klima-secret-trigger';trigger.setAttribute('aria-label','Découvrir un petit secret KLIMA');trigger.textContent='✦';
-    var note=document.createElement('span');note.className='klima-secret-note';note.setAttribute('aria-live','polite');note.textContent='Vous avez trouvé le petit secret KLIMA. Offrez les mots qui comptent.';
-    trigger.addEventListener('click',function(){var open=note.classList.toggle('is-visible');trigger.setAttribute('aria-expanded',String(open));});
-    el.appendChild(trigger);el.appendChild(note);
-  });
   document.querySelectorAll('.payment-note').forEach(function(el){el.innerHTML=el.innerHTML.replace(/Livraison offerte sous 2 à 3 jours\.?/i,'Livraison : 2 à 4 jours dans les grandes villes, 3 à 5 jours ailleurs.');});
   document.querySelectorAll('.inline-faq').forEach(function(el){el.innerHTML=el.innerHTML.replace(/La livraison est offerte partout au Maroc sous 2 à 3 jours ouvrés\./i,'La livraison est offerte partout au Maroc : 2 à 4 jours ouvrés dans les grandes villes et 3 à 5 jours ailleurs.');});
 })();
