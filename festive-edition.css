@@ -153,3 +153,15 @@ body.klima-festive .header.is-scrolled .logo img,body.klima-newyear .header.is-s
  body.klima-festive .header__inner,body.klima-newyear .header__inner{height:82px!important}
  body.klima-festive .header .logo img,body.klima-newyear .header .logo img{height:66px!important;max-width:240px!important}
 }
+
+/* Logo scale and interior-page header contrast */
+body.klima-festive .header .logo img,body.klima-newyear .header .logo img{height:92px!important;max-width:340px!important}
+body.klima-festive:not(:has(.hero)) .header .logo img,body.klima-newyear:not(:has(.hero)) .header .logo img{filter:brightness(0)!important}
+body.klima-festive:not(:has(.hero)) .header .nav a,body.klima-newyear:not(:has(.hero)) .header .nav a,
+body.klima-festive:not(:has(.hero)) .header .icon-btn,body.klima-newyear:not(:has(.hero)) .header .icon-btn{color:var(--ink)!important}
+body.klima-festive:not(:has(.hero)) .header.campaign-scrolled .logo img,body.klima-newyear:not(:has(.hero)) .header.campaign-scrolled .logo img{filter:none!important}
+body.klima-festive:not(:has(.hero)) .header.campaign-scrolled .nav a,body.klima-newyear:not(:has(.hero)) .header.campaign-scrolled .nav a,
+body.klima-festive:not(:has(.hero)) .header.campaign-scrolled .icon-btn,body.klima-newyear:not(:has(.hero)) .header.campaign-scrolled .icon-btn{color:#fff!important}
+@media(max-width:720px){
+ body.klima-festive .header .logo img,body.klima-newyear .header .logo img{height:74px!important;max-width:270px!important}
+}
