@@ -27,7 +27,7 @@
       var title=hero.querySelector('.hero__title');if(title)title.innerHTML='Un cadeau.<br>Un message.<br><em>Une surprise.</em>';
       var lead=hero.querySelector('.hero__content .lead');if(lead)lead.textContent='Pour les fêtes, offrez une bougie KLIMA et laissez les mots apparaître au fil de la flamme.';
       var actions=hero.querySelector('.hero__actions');
-      if(actions){var links=actions.querySelectorAll('a');if(links[0]){links[0].textContent='Découvrir l’édition limitée';links[0].href='collection.html';}if(links[1])links[1].textContent='Voir tous les messages';}
+      if(actions){var links=actions.querySelectorAll('a');if(links[0]){links[0].textContent='Créer votre message';links[0].href='le-secret.html';}if(links[1]){links[1].textContent='Découvrir la collection';links[1].href='collection.html';}}
     }
   }else{
     var hero2=document.querySelector('.hero');
@@ -37,10 +37,8 @@
   var grid=document.querySelector('.collection__grid');
   if(grid&&!document.querySelector('.klima-seasonal-intro')){
     var intro=document.createElement('section');intro.className='klima-seasonal-intro';
-    intro.innerHTML='<div class="klima-seasonal-intro__copy"><span class="klima-seasonal-intro__eyebrow">L’édition limitée des fêtes</span><h2>Vos messages, habillés pour les fêtes.</h2><p>Retrouvez vos bougies KLIMA préférées dans leur emballage spécial fêtes. Chaque bougie conserve son propre message caché, à découvrir au fil de la flamme.</p><button class="klima-gift-secret" type="button" aria-expanded="false">Un petit détail à découvrir</button><div class="klima-secret-note" aria-live="polite">Le plus beau des cadeaux reste le message que vous avez choisi de cacher.</div></div>';
+    intro.innerHTML='<div class="klima-seasonal-intro__copy"><span class="klima-seasonal-intro__eyebrow">L’édition limitée des fêtes</span><h2>Vos messages, habillés pour les fêtes.</h2><p>Retrouvez vos bougies KLIMA préférées dans leur emballage spécial fêtes. Chaque bougie conserve son propre message caché, à découvrir au fil de la flamme.</p></div>';
     grid.parentElement.insertBefore(intro,grid);
-    var reveal=intro.querySelector('.klima-gift-secret'),note=intro.querySelector('.klima-secret-note');
-    reveal.addEventListener('click',function(){var open=note.classList.toggle('is-visible');reveal.setAttribute('aria-expanded',String(open));reveal.textContent=open?'Refermer ce petit secret':'Un petit détail à découvrir';});
   }
   /* A second small Easter egg lives in the footer and works by keyboard or touch. */
   document.querySelectorAll('.footer__about').forEach(function(el){
