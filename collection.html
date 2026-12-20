@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>La Collection — KLIMA</title>
 <meta name="description" content="Découvrez toutes les bougies KLIMA à message caché. Choisissez un message prêt à offrir ou créez le vôtre." />
-<link rel="icon" type="image/png" href="https://res.cloudinary.com/bba7rzw5/image/upload/v1794509168/Logo_nobg.png" />
+<link rel="icon" type="image/png" href="https://res.cloudinary.com/bba7rzw5/image/upload/v1797785977/ff89a3_1.png" />
   <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://klimabougies.com/collection" />
@@ -105,6 +105,7 @@ a{color:inherit;text-decoration:none}
 .wa-float svg {width: 26px;height: 26px;color: #fff;fill: #fff;}
 @media(max-width: 600px) {.wa-float {bottom: 20px;right: 16px;width: 48px;height: 48px;}.wa-float svg {width: 24px;height: 24px;}}
 </style>
+<link rel="stylesheet" href="festive-edition.css" />
 </head>
 <body>
 
@@ -130,8 +131,6 @@ a{color:inherit;text-decoration:none}
   <span class="eyebrow">La collection</span>
   <h1 class="h-display h1" style="margin-top:12px;">Tous nos messages.</h1>
   <p class="lead" style="margin-top:16px;">Choisissez un message prêt à offrir, ou créez le vôtre.</p>
-  <p class="scent-subtitle">Parfum signature : fleur d'oranger &amp; ambre boisé.</p>
-
   <div class="collection__grid" id="grid" style="margin-top:48px;"></div>
 </main>
 
@@ -226,5 +225,6 @@ grid.innerHTML = PRODUCTS.map(p => {
   </a>`;
 }).join('');
 </script>
+<script src="festive-edition.js"></script>
 </body>
 </html>
