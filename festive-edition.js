@@ -1,6 +1,8 @@
 (function(){
   'use strict';
-  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());\n  var dateParts={};parts.forEach(function(p){if(p.type!=='literal')dateParts[p.type]=Number(p.value);});\n  var y=dateParts.year,m=dateParts.month-1,d=dateParts.day;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+  var dateParts={};parts.forEach(function(p){if(p.type!=='literal')dateParts[p.type]=Number(p.value);});
+  var y=dateParts.year,m=dateParts.month-1,d=dateParts.day;
   var mode=(y===2026&&m===11&&d>=20&&d<=25)?'christmas':((y===2026&&m===11&&d>=26)||(y===2027&&m===0&&d<=1))?'newyear':'off';
   if(mode==='off')return;
   var body=document.body;
