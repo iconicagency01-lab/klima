@@ -113,3 +113,43 @@ body.klima-festive .footer__logo,body.klima-newyear .footer__logo{height:32px;fi
 @media(min-width:721px){
  body.klima-festive .header .logo img,body.klima-newyear .header .logo img{height:60px;max-width:240px}
 }
+
+/* Final art-direction refinements */
+#klima-campaign-bar{
+  position:relative;inset:auto;z-index:60;min-height:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 14px;background:#741D2A;color:#F5EFE3;
+  font:500 10px/1 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;
+}
+#klima-campaign-bar::before,#klima-campaign-bar::after{content:"";display:none}
+body.klima-newyear #klima-campaign-bar{background:#173D30}
+body.klima-festive .header,body.klima-newyear .header{
+  top:32px!important;background:transparent!important;border-bottom:0!important;
+  backdrop-filter:none!important;transition:top .25s ease,background .3s ease;
+}
+body.klima-festive .header.campaign-scrolled,body.klima-newyear .header.campaign-scrolled{
+  top:0!important;background:rgba(91,22,32,.96)!important;
+  border-bottom:1px solid rgba(201,166,107,.22)!important;backdrop-filter:blur(12px)!important;
+}
+body.klima-newyear .header.campaign-scrolled{background:rgba(23,61,48,.96)!important}
+body.klima-festive .header .logo img,body.klima-newyear .header .logo img{
+  height:82px!important;width:auto!important;max-width:300px!important;max-height:none!important;
+  object-fit:contain;filter:none!important;opacity:1;
+}
+body.klima-festive .header__inner,body.klima-newyear .header__inner{height:104px!important}
+body.klima-festive .header .nav a,body.klima-newyear .header .nav a,
+body.klima-festive .header .icon-btn,body.klima-newyear .header .icon-btn{color:#fff!important}
+body.klima-festive .header.is-scrolled,body.klima-newyear .header.is-scrolled{
+  background:rgba(91,22,32,.96)!important;border-bottom-color:rgba(201,166,107,.22)!important;
+}
+body.klima-newyear .header.is-scrolled{background:rgba(23,61,48,.96)!important}
+body.klima-festive .header.is-scrolled .logo img,body.klima-newyear .header.is-scrolled .logo img{filter:none!important}
+.klima-seasonal-intro{display:block;max-width:760px;margin:36px auto 18px;padding:30px 32px}
+.klima-seasonal-intro__copy{max-width:62ch;margin:0 auto}
+.klima-seasonal-intro img,.klima-seasonal-gallery{display:none!important}
+@media(max-width:720px){
+ #klima-campaign-bar{height:30px;min-height:30px;font-size:9px;letter-spacing:.12em}
+ body.klima-festive .header,body.klima-newyear .header{top:30px!important}
+ body.klima-festive .header__inner,body.klima-newyear .header__inner{height:82px!important}
+ body.klima-festive .header .logo img,body.klima-newyear .header .logo img{height:66px!important;max-width:240px!important}
+}
