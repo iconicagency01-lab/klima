@@ -13,7 +13,6 @@
 
   /* Keep the white seasonal mark on the same dark header before and after scroll. */
   document.querySelectorAll('.logo img').forEach(function(img){img.src=festiveLogo;img.alt='KLIMA — édition limitée des fêtes';});
-  document.querySelectorAll('.footer__logo').forEach(function(img){img.src=festiveLogo;img.alt='KLIMA';});
   var header=document.querySelector('.header');
   function syncHeader(){if(header)header.classList.toggle('campaign-scrolled',window.scrollY>24);}
   syncHeader();window.addEventListener('scroll',syncHeader,{passive:true});
