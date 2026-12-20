@@ -165,3 +165,13 @@ body.klima-festive:not(:has(.hero)) .header.campaign-scrolled .icon-btn,body.kli
 @media(max-width:720px){
  body.klima-festive .header .logo img,body.klima-newyear .header .logo img{height:74px!important;max-width:270px!important}
 }
+
+/* Fix seasonal logo contrast on interior pages: black on cream, white on dark scrolled header. */
+body.klima-festive:not(:has(.hero)) .header.is-scrolled.campaign-scrolled .logo img,
+body.klima-newyear:not(:has(.hero)) .header.is-scrolled.campaign-scrolled .logo img{filter:none!important;}
+body.klima-festive:not(:has(.hero)) .header.is-scrolled.campaign-scrolled .nav a,
+body.klima-newyear:not(:has(.hero)) .header.is-scrolled.campaign-scrolled .nav a,
+body.klima-festive:not(:has(.hero)) .header.is-scrolled.campaign-scrolled .icon-btn,
+body.klima-newyear:not(:has(.hero)) .header.is-scrolled.campaign-scrolled .icon-btn{color:#fff!important;}
+/* Easter eggs removed from the seasonal experience. */
+.klima-secret-trigger,.klima-secret-note,.klima-gift-secret{display:none!important;}
