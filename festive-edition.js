@@ -43,8 +43,11 @@
   document.querySelectorAll('.scent-mention,.scent-subtitle').forEach(function(el){el.textContent=scentText;});
 
   var productImage=document.getElementById('productImage');
-  if(productImage&&productImage.parentElement&&!productImage.parentElement.querySelector('.klima-seasonal-gallery')){
-    var extra=document.createElement('img');extra.className='klima-seasonal-gallery';extra.src=productPhoto;extra.alt='Bougie KLIMA dans son emballage de l’édition limitée';extra.loading='lazy';productImage.insertAdjacentElement('afterend',extra);
+  if(productImage){
+    var productLayout=productImage.closest('.product-layout');
+    if(productLayout&&!productLayout.parentElement.querySelector('.klima-seasonal-gallery')){
+      var extra=document.createElement('img');extra.className='klima-seasonal-gallery';extra.src=productPhoto;extra.alt='Bougie KLIMA dans son emballage de l’édition limitée';extra.loading='lazy';productLayout.insertAdjacentElement('afterend',extra);
+    }
   }
   var grid=document.querySelector('.collection__grid');
   if(grid&&!document.querySelector('.klima-seasonal-intro')){
