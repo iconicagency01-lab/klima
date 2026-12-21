@@ -37,7 +37,7 @@
   var grid=document.querySelector('.collection__grid');
   if(grid&&!document.querySelector('.klima-seasonal-intro')){
     var intro=document.createElement('section');intro.className='klima-seasonal-intro';
-    intro.innerHTML='<div class="klima-seasonal-intro__copy"><span class="klima-seasonal-intro__eyebrow">L’édition limitée des fêtes</span><h2>Vos messages, habillés pour les fêtes.</h2><p>Retrouvez vos bougies KLIMA préférées dans leur emballage spécial fêtes. Chaque bougie conserve son propre message caché, à découvrir au fil de la flamme.</p></div>';
+    intro.innerHTML=mode==='christmas'?'<div class="klima-seasonal-intro__copy"><span class="klima-seasonal-intro__eyebrow">L’édition limitée des fêtes</span><h2>Vos messages, habillés pour les fêtes.</h2><p>Retrouvez vos bougies KLIMA préférées dans leur emballage spécial fêtes. Chaque bougie conserve son propre message caché, à découvrir au fil de la flamme.</p></div>':'<div class="klima-seasonal-intro__copy"><span class="klima-seasonal-intro__eyebrow">Édition limitée de fin d’année</span><h2>Commencez l’année par les mots qui comptent.</h2><p>Pour les premiers moments de la nouvelle année, offrez une bougie KLIMA et laissez votre message apparaître au fil de la flamme.</p></div>';
     grid.parentElement.insertBefore(intro,grid);
   }
   document.querySelectorAll('.payment-note').forEach(function(el){el.innerHTML=el.innerHTML.replace(/Livraison offerte sous 2 à 3 jours\.?/i,'Livraison : 2 à 4 jours dans les grandes villes, 3 à 5 jours ailleurs.');});
