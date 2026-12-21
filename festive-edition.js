@@ -31,7 +31,7 @@
     }
   }else{
     var hero2=document.querySelector('.hero');
-    if(hero2){var bg2=hero2.querySelector('.hero__bg');if(bg2){bg2.src='https://res.cloudinary.com/bba7rzw5/image/upload/v1794515261/Gemini_Generated_Image_5bheol5bheol5bhe.jpg';bg2.alt='Bougie KLIMA';}var title2=hero2.querySelector('.hero__title');if(title2)title2.innerHTML='Une nouvelle année.<br>Des mots à <em>offrir.</em>';var lead2=hero2.querySelector('.hero__content .lead');if(lead2)lead2.textContent='Commencez l’année avec un message qui ne ressemble à aucun autre.';}
+    if(hero2){var bg2=hero2.querySelector('.hero__bg');if(bg2){bg2.src='https://res.cloudinary.com/bba7rzw5/image/upload/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png';bg2.alt='Bougie KLIMA';}var title2=hero2.querySelector('.hero__title');if(title2)title2.innerHTML='Une nouvelle année.<br>Des mots à <em>offrir.</em>';var lead2=hero2.querySelector('.hero__content .lead');if(lead2)lead2.textContent='Commencez l’année avec un message qui ne ressemble à aucun autre.';}
   }
 
   var grid=document.querySelector('.collection__grid');
