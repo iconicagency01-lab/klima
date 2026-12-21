@@ -282,8 +282,8 @@ a{color:inherit;text-decoration:none}
           </div>
         </div>
 
-        <div class="gift-toggle" onclick="toggleGift()">
-          <input type="checkbox" id="isGift" name="isGift" onclick="event.stopPropagation(); toggleGift();" />
+        <div class="gift-toggle">
+          <input type="checkbox" id="isGift" name="isGift" onchange="toggleGift();" />
           <label for="isGift">C'est un cadeau ? (Expédier à quelqu'un d'autre)</label>
         </div>
 
@@ -412,6 +412,10 @@ const params = new URLSearchParams(window.location.search);
 const productId = params.get('id') || 'you-are-my-soulmate';
 const product = PRODUCTS[productId];
 
+if (!product) {
+  window.location.replace('collection.html');
+}
+
 if (product) {
   document.getElementById('productImage').src = product.img;
   document.getElementById('productImage').alt = product.name;
@@ -437,9 +441,11 @@ function updateQty(change) {
 
 let isGift = false;
 function toggleGift() {
-  isGift = !isGift;
-  document.getElementById('isGift').checked = isGift;
+  isGift = document.getElementById('isGift').checked;
   const giftFields = document.getElementById('giftFields');
+  ['recipientName','recipientPhone','recipientAddress','recipientCity'].forEach(function(id){
+    document.getElementById(id).required = isGift;
+  });
   const paymentNote = document.getElementById('paymentNote');
   
   if (isGift) {
