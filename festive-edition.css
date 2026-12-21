@@ -213,3 +213,13 @@ body.klima-festive .pcard:hover .pcard__media img,
 body.klima-newyear .pcard:hover .pcard__media img{
   transform:scale(1.03);
 }
+
+
+/* New Year transition: restrained forest-green accents, distinct from Christmas burgundy. */
+body.klima-newyear .btn--pink{background:#173D30;color:#F5EFE3}
+body.klima-newyear .btn--pink:hover{background:#741D2A;color:#fff}
+body.klima-newyear .h-display em{color:#C9A66B}
+body.klima-newyear .klima-seasonal-intro{background:#E8EDE5;border-color:#D1DCCF}
+body.klima-newyear .klima-seasonal-intro__eyebrow{color:#42664F}
+body.klima-newyear .klima-seasonal-intro h2{color:#173D30}
+body.klima-newyear .klima-seasonal-intro p{color:#53665A}
