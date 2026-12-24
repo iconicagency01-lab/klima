@@ -19,7 +19,7 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2234756943801930&ev=PageView&noscript=1"/></noscript>
 <style>
 :root{
-  --cream:#FCF8F5;--paper:#FFFFFF;--ink:#2A2220;--ink-soft:#6E615C;--muted:#A89C96;
+  --cream:#FCF8F5;--paper:#FFFFFF;--ink:#2A2220;--ink-soft:#6E615C;--muted:#766A64;
   --line:#F0E6DF;--line-soft:#F7EFE9;--pink:#FC6E8E;--pink-light:#FFD1DC;--pink-dark:#D94E6A;
   --display:'Fraunces', Georgia, serif;--body:'DM Sans', system-ui, sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);--max:1300px;--radius:12px;
@@ -147,7 +147,7 @@ a{color:inherit;text-decoration:none}
 
 .gift-toggle{display:flex;align-items:center;gap:12px;margin:24px 0;padding:16px;background:var(--pink-light);border-radius:10px;cursor:pointer;}
 .gift-toggle input{width:20px;height:20px;accent-color:var(--pink);cursor:pointer;flex-shrink:0;}
-.gift-toggle label{font-size:.9rem;font-weight:500;color:var(--ink);cursor:pointer;}
+.gift-toggle span{font-size:.9rem;font-weight:500;color:var(--ink);cursor:pointer;}
 
 .gift-fields{display:none;border-top:1px dashed var(--line);padding-top:20px;margin-top:20px;}
 .gift-fields.is-visible{display:block;animation:slideDown .3s ease;}
@@ -199,6 +199,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width: 600px) {.wa-float {bottom: 20px;right: 16px;width: 48px;height: 48px;}.wa-float svg {width: 24px;height: 24px;}}
 </style>
 <link rel="stylesheet" href="festive-edition.css" />
+<link rel="stylesheet" href="site.css" />
 </head>
 <body>
 
@@ -231,17 +232,6 @@ a{color:inherit;text-decoration:none}
       </div>
       <h1 class="h-display product-title" id="productTitle">Chargement…</h1>
       <div class="product-price" id="productPrice">0 DHS</div>
-      
-      <div class="micro-trust">
-        <span class="stars" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
-        </span>
-        <span>4.9/5 · 2,300+ révélations offertes</span>
-      </div>
 
       <p class="lead" id="productDesc"></p>
 
@@ -258,9 +248,11 @@ a{color:inherit;text-decoration:none}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg>
           Livré dans un emballage cadeau, prêt à offrir.
         </p>
+        <p>Ne laissez jamais une bougie allumée sans surveillance.</p>
       </div>
 
       <form class="checkout-form" id="orderForm" onsubmit="handleOrder(event)">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
         <h3>Commander</h3>
         
         <div class="form-group">
@@ -282,10 +274,10 @@ a{color:inherit;text-decoration:none}
           </div>
         </div>
 
-        <div class="gift-toggle">
+        <label class="gift-toggle" for="isGift">
           <input type="checkbox" id="isGift" name="isGift" onchange="toggleGift();" />
-          <label for="isGift">C'est un cadeau ? (Expédier à quelqu'un d'autre)</label>
-        </div>
+          <span>C'est un cadeau ? (Expédier à quelqu'un d'autre)</span>
+        </label>
 
         <div class="gift-fields" id="giftFields">
           <div class="form-group">
@@ -319,8 +311,9 @@ a{color:inherit;text-decoration:none}
 
         <div class="payment-note" id="paymentNote">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
-          Paiement à la livraison. Livraison : 2 à 4 jours dans les grandes villes, 3 à 5 jours ailleurs.
+          Paiement à la livraison. Livraison offerte sous 2 à 3 jours ouvrés.
         </div>
+        <ul class="reassure"><li>Emballage cadeau inclus</li><li>Arrivée abîmée ? Nous la remplaçons</li></ul>
       </form>
 
       <div class="inline-faq">
@@ -335,7 +328,7 @@ a{color:inherit;text-decoration:none}
         </details>
         <details class="faq-item">
           <summary>Quels sont les délais de livraison ?</summary>
-          <p>La livraison est offerte partout au Maroc : 2 à 4 jours ouvrés dans les grandes villes et 3 à 5 jours ailleurs. <strong>Vous préparez un événement spécial ?</strong> N'hésitez pas à nous faire part de votre occasion, et nous accélérerons le traitement de votre commande.</p>
+          <p>La livraison est offerte partout au Maroc : 2 à 3 jours ouvrés. <strong>Vous préparez un événement spécial ?</strong> N'hésitez pas à nous faire part de votre occasion, et nous accélérerons le traitement de votre commande.</p>
         </details>
       </div>
     </div>
@@ -395,17 +388,17 @@ a{color:inherit;text-decoration:none}
 
 <script>
 const PRODUCTS = {
-  'le-secret': { name: 'Le Secret', price: 250, desc: 'Écrivez ce que vous voulez. Nous le cachons dans la cire.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794507297/votre_message.jpg' },
-  'you-are-my-soulmate': { name: 'You Are My Soulmate', price: 200, desc: 'Un mot d\'amour, caché dans la cire.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794509008/you_are_my_soulmate.jpg' },
-  'happy-anniversary': { name: 'Happy Anniversary', price: 200, desc: 'Pour les années, et celles à venir.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794508870/happy_annvirersay.png' },
-  'youre-my-twin-flame': { name: "You're My Twin Flame", price: 200, desc: 'Pour celle qui se sent comme chez soi.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794507541/youre_my_twin_flame.png' },
-  'we-are-pregnant': { name: 'We Are Pregnant', price: 200, desc: 'La nouvelle, gardée secrète un peu plus longtemps.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794507509/we_are_pregnant.png' },
-  'youre-a-queen': { name: "You're a Queen", price: 200, desc: 'Pour elle, parce qu\'elle l\'est.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794507413/youre_a_queen.jpg' },
-  'si-tu-sautes-je-saute': { name: 'Si Tu Sautes, Je Saute', price: 200, desc: 'Pour l\'ami qui saute avec toi.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794507374/si_tu_sautes_je_saute.jpg' },
-  'je-brule-pour-toi': { name: 'Je Brûle Pour Toi', price: 200, desc: 'Un mot d\'amour à la française.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794507373/je_brule_pour_toi.jpg' },
-  'papa-de-lannee': { name: "Papa de l'Année", price: 200, desc: 'Pour le papa qui l\'a mérité.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794507299/papa_de_lanne.jpg' },
-  'je-taime': { name: "Je T'aime", price: 200, desc: 'La chose la plus simple, la plus belle.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794507275/je_taime.jpg' },
-  'i-love-you': { name: 'I Love You', price: 200, desc: 'Trois mots, cachés jusqu\'au bon moment.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/v1794507270/i_love_you.jpg' }
+  'le-secret': { name: 'Le Secret', price: 250, desc: 'Écrivez ce que vous voulez. Nous le cachons dans la cire.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794507297/votre_message.jpg' },
+  'you-are-my-soulmate': { name: 'You Are My Soulmate', price: 200, desc: 'Un mot d\'amour, caché dans la cire.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794509008/you_are_my_soulmate.jpg' },
+  'happy-anniversary': { name: 'Happy Anniversary', price: 200, desc: 'Pour les années, et celles à venir.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794508870/happy_annvirersay.png' },
+  'youre-my-twin-flame': { name: "You're My Twin Flame", price: 200, desc: 'Pour celle auprès de qui on se sent chez soi.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794507541/youre_my_twin_flame.png' },
+  'we-are-pregnant': { name: 'We Are Pregnant', price: 200, desc: 'La nouvelle, gardée secrète un peu plus longtemps.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794507509/we_are_pregnant.png' },
+  'youre-a-queen': { name: "You're a Queen", price: 200, desc: 'Pour elle, parce qu\'elle l\'est.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794507413/youre_a_queen.jpg' },
+  'si-tu-sautes-je-saute': { name: 'Si Tu Sautes, Je Saute', price: 200, desc: 'Pour l\'ami qui saute avec toi.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794507374/si_tu_sautes_je_saute.jpg' },
+  'je-brule-pour-toi': { name: 'Je Brûle Pour Toi', price: 200, desc: 'Un mot d\'amour à la française.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794507373/je_brule_pour_toi.jpg' },
+  'papa-de-lannee': { name: "Papa de l'Année", price: 200, desc: 'Pour le papa qui l\'a mérité.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794507299/papa_de_lanne.jpg' },
+  'je-taime': { name: "Je T'aime", price: 200, desc: 'La chose la plus simple, la plus belle.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794507275/je_taime.jpg' },
+  'i-love-you': { name: 'I Love You', price: 200, desc: 'Trois mots, cachés jusqu\'au bon moment.', img: 'https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794507270/i_love_you.jpg' }
 };
 
 const params = new URLSearchParams(window.location.search);
@@ -453,7 +446,7 @@ function toggleGift() {
     paymentNote.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg> Cadeau : nous vous contacterons sur WhatsApp pour le paiement par virement.`;
   } else {
     giftFields.classList.remove('is-visible');
-    paymentNote.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg> Paiement à la livraison. Livraison : 2 à 4 jours dans les grandes villes, 3 à 5 jours ailleurs.`;
+    paymentNote.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg> Paiement à la livraison. Livraison offerte sous 2 à 3 jours ouvrés.`;
   }
 }
 
@@ -470,6 +463,8 @@ function handleOrder(e) {
   data.quantity = currentQty;
   data.totalPrice = product.price * currentQty;
   data.isGift = isGift;
+  data.orderId = 'K' + Date.now().toString(36).toUpperCase();
+  data.source = window.klimaSource ? klimaSource() : 'inconnu';
 
   submitBtn.textContent = 'Envoi en cours…';
   submitBtn.disabled = true;
@@ -501,6 +496,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove('is-on'), 4000);
 }
 </script>
+<script src="site.js"></script>
 <script src="festive-edition.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* KLIMA seasonal campaign layer — remove to restore the original site */
 :root{
-  --cream:#F5EFE3;--paper:#FBF8F2;--ink:#2D211E;--ink-soft:#66554E;--muted:#8D7B70;
+  --cream:#F5EFE3;--paper:#FBF8F2;--ink:#2D211E;--ink-soft:#66554E;--muted:#75655B;
   --line:#E8DCCB;--line-soft:#EFE5D8;--pink:#741D2A;--pink-light:#E9D6C9;--pink-dark:#5C1722;
 }
 body.klima-festive,body.klima-newyear{background:var(--cream);color:var(--ink)}

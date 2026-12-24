@@ -8,7 +8,7 @@
   var body=document.body;
   body.classList.add(mode==='christmas'?'klima-festive':'klima-newyear');
   var festiveLogo='https://res.cloudinary.com/bba7rzw5/image/upload/v1796840695/white_fetive_logo.svg';
-  var heroPhoto='https://res.cloudinary.com/bba7rzw5/image/upload/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png';
+  var heroPhoto='https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png';
 
   /* Keep the white seasonal mark on the same dark header before and after scroll. */
   document.querySelectorAll('.logo img').forEach(function(img){img.src=festiveLogo;img.alt='KLIMA — édition limitée des fêtes';});
@@ -31,7 +31,7 @@
     }
   }else{
     var hero2=document.querySelector('.hero');
-    if(hero2){var bg2=hero2.querySelector('.hero__bg');if(bg2){bg2.src='https://res.cloudinary.com/bba7rzw5/image/upload/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png';bg2.alt='Bougie KLIMA';}var title2=hero2.querySelector('.hero__title');if(title2)title2.innerHTML='Une nouvelle année.<br>Des mots à <em>offrir.</em>';var lead2=hero2.querySelector('.hero__content .lead');if(lead2)lead2.textContent='Commencez l’année avec un message qui ne ressemble à aucun autre.';}
+    if(hero2){var bg2=hero2.querySelector('.hero__bg');if(bg2){bg2.src='https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png';bg2.alt='Bougie KLIMA';}var title2=hero2.querySelector('.hero__title');if(title2)title2.innerHTML='Une nouvelle année.<br>Des mots à <em>offrir.</em>';var lead2=hero2.querySelector('.hero__content .lead');if(lead2)lead2.textContent='Commencez l’année avec un message qui ne ressemble à aucun autre.';}
   }
 
   var grid=document.querySelector('.collection__grid');
@@ -40,6 +40,4 @@
     intro.innerHTML=mode==='christmas'?'<div class="klima-seasonal-intro__copy"><span class="klima-seasonal-intro__eyebrow">L’édition limitée des fêtes</span><h2>Vos messages, habillés pour les fêtes.</h2><p>Retrouvez vos bougies KLIMA préférées dans leur emballage spécial fêtes. Chaque bougie conserve son propre message caché, à découvrir au fil de la flamme.</p></div>':'<div class="klima-seasonal-intro__copy"><span class="klima-seasonal-intro__eyebrow">Édition limitée de fin d’année</span><h2>Commencez l’année par les mots qui comptent.</h2><p>Pour les premiers moments de la nouvelle année, offrez une bougie KLIMA et laissez votre message apparaître au fil de la flamme.</p></div>';
     grid.parentElement.insertBefore(intro,grid);
   }
-  document.querySelectorAll('.payment-note').forEach(function(el){el.innerHTML=el.innerHTML.replace(/Livraison offerte sous 2 à 3 jours\.?/i,'Livraison : 2 à 4 jours dans les grandes villes, 3 à 5 jours ailleurs.');});
-  document.querySelectorAll('.inline-faq').forEach(function(el){el.innerHTML=el.innerHTML.replace(/La livraison est offerte partout au Maroc sous 2 à 3 jours ouvrés\./i,'La livraison est offerte partout au Maroc : 2 à 4 jours ouvrés dans les grandes villes et 3 à 5 jours ailleurs.');});
 })();

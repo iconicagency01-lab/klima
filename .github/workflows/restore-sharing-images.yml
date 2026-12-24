@@ -22,8 +22,8 @@ jobs:
           python3 <<'PY'
           from pathlib import Path
 
-          festive = "https://res.cloudinary.com/bba7rzw5/image/upload/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png"
-          regular = "https://res.cloudinary.com/bba7rzw5/image/upload/v1794515261/Gemini_Generated_Image_5bheol5bheol5bhe.jpg"
+          festive = "v1797782247/Luxury_Burgundy_Christmas_Product_Display.png"
+          regular = "v1794515261/Gemini_Generated_Image_5bheol5bheol5bhe.jpg"
           pages = [
               "index.html",
               "collection.html",

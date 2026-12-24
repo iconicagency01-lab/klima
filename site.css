@@ -1,0 +1,28 @@
+.burger{display:none}
+@media(max-width:900px){.burger{display:grid}}
+.mobile-nav{position:fixed;inset:0;z-index:120;background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:40px;transform:translateY(-100%);visibility:hidden;transition:transform .5s,visibility .5s}
+.mobile-nav.is-open{transform:translateY(0);visibility:visible}
+.mobile-nav a{font-family:var(--display);font-size:2rem;padding-block:18px;border-bottom:1px solid var(--line);color:var(--ink)}
+.mobile-nav .mobile-nav__close{position:absolute;top:16px;right:16px;font-size:1.3rem;color:var(--ink)!important}
+
+.deadline-note{font-size:.82rem;font-weight:600;text-align:center;background:var(--pink-light);color:var(--ink);border-radius:8px;padding:10px 14px}
+.hero__content .deadline-note{background:rgba(255,255,255,.92);color:#2A2220}
+
+.reassure{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--ink-soft)}
+.reassure li::before{content:"✓";margin-right:8px;font-weight:600}
+.hero-reassure{color:rgba(255,255,255,.95);font-size:.85rem;font-weight:500}
+
+.examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.examples p{width:100%;text-align:center;font-size:.75rem;color:var(--muted)}
+.examples button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.75rem;font-weight:500;background:var(--cream)}
+.custom__helper.is-error{color:#A3182F;font-weight:600}
+
+.steps3{padding-block:56px;background:var(--paper);border-bottom:1px solid var(--line)}
+.steps3 ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
+@media(max-width:700px){.steps3 ol{grid-template-columns:1fr}}
+.steps3 h3{font-family:var(--display);font-weight:400;font-size:1.5rem}
+.steps3 p{font-size:.9rem;color:var(--ink-soft)}
+
+/* Scent note belongs to the holiday edition only */
+.scent-block{display:none}
+body.klima-festive .scent-block,body.klima-newyear .scent-block{display:block}
