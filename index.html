@@ -17,14 +17,14 @@
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '2234756943801930');fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2234756943801930&ev=PageView&noscript=1"/></noscript>
 <link rel="stylesheet" href="klima.css" />
 </head>
-<body>
+<body class="home">
 
 <header class="header" id="header">
   <div class="container header__inner">
@@ -61,8 +61,10 @@
 <section class="hero">
   <img class="hero__bg" src="https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png" alt="Bougie KLIMA dans son coffret cadeau" />
   <div class="hero__content">
-    <h1 class="h-display hero__title" aria-label="Dites-le en secret">Dites-le en<span class="beadword"><b style="--i:0" aria-hidden="true">S</b><b style="--i:1" aria-hidden="true">E</b><b style="--i:2" aria-hidden="true">C</b><b style="--i:3" aria-hidden="true">R</b><b style="--i:4" aria-hidden="true">E</b><b style="--i:5" aria-hidden="true">T</b></span></h1>
-    <p class="lead">Une bougie avec un message caché. Allumez-la, les mots apparaissent.</p>
+    <div>
+      <h1 class="h-display hero__title">Dites-le<br>en <em>secret.</em></h1>
+      <p class="lead">Une bougie avec un message caché. Allumez-la, les mots apparaissent.</p>
+    </div>
     <div class="hero__actions">
       <a href="le-secret.html" class="btn">Écrire mon message</a>
       <a href="collection.html" class="link-quiet">Voir la collection</a>
@@ -70,7 +72,22 @@
   </div>
 </section>
 
-<section class="section" id="collection">
+<section class="section" id="comment">
+  <div class="container story__grid">
+    <div class="story__visual"><img src="https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto,c_limit,w_1100/v1794509008/you_are_my_soulmate.jpg" alt="Bougie allumée qui révèle You are my soulmate" loading="lazy" /></div>
+    <div>
+      <h2 class="h-display h2">Il y a des mots qui méritent mieux qu'un message.</h2>
+      <p class="lead intro">KLIMA est une bougie parfumée qui cache une phrase dans sa cire. Celui qui la reçoit ne la découvre qu'en l'allumant.</p>
+      <ol class="steps">
+        <li><span>1</span><div><h3>Vous choisissez les mots</h3><p>Un message de la collection, ou le vôtre, jusqu'à 32 caractères.</p></div></li>
+        <li><span>2</span><div><h3>Nous la coulons à la main</h3><p>Le message est écrit perle par perle, vérifié, puis scellé dans la cire.</p></div></li>
+        <li><span>3</span><div><h3>La flamme le révèle</h3><p>Après 30 minutes à 1 heure, les mots apparaissent.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" id="collection">
   <div class="container">
     <h2 class="h-display h2 section-title">Choisissez un message</h2>
     <div class="collection__grid" id="grid"></div>
@@ -125,17 +142,36 @@
   </div>
 </section>
 
+
 <section class="section">
-  <div class="container story__grid">
-    <div class="story__visual"><img src="https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto,c_limit,w_1100/v1794509008/you_are_my_soulmate.jpg" alt="Bougie allumée qui révèle You are my soulmate" loading="lazy" /></div>
+  <div class="container">
+    <h2 class="h-display h2 section-title">Ce que nous vous promettons</h2>
+    <ul class="promises">
+      <li><h3>Fait main au Maroc</h3><p>Chaque bougie est coulée à la main, une par une.</p></li>
+      <li><h3>Votre message relu</h3><p>Nous le vérifions avant de couler la bougie.</p></li>
+      <li><h3>Livraison offerte</h3><p>Partout au Maroc, en 2 à 3 jours ouvrés, dans un emballage cadeau.</p></li>
+      <li><h3>Paiement à la livraison</h3><p>Pour un cadeau envoyé à quelqu'un d'autre, par virement. Arrivée abîmée, nous la remplaçons.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--rule">
+  <div class="container questions">
     <div>
-      <h2 class="h-display h2">Il y a des mots qui méritent mieux qu'un message.</h2>
-      <ol class="steps">
-        <li><span>1</span><div>Choisissez un message, ou écrivez le vôtre.</div></li>
-        <li><span>2</span><div>Offrez la bougie. Rien ne se voit.</div></li>
-        <li><span>3</span><div>Elle s'allume, et après 30 minutes à 1 heure les mots apparaissent.</div></li>
-      </ol>
+      <h2 class="h-display h2">Une question ?</h2>
+      <p class="lead">Écrivez-nous, nous répondons sous 24h ouvrées.</p>
+      <a href="https://wa.me/212688400044" class="link-quiet" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a>
     </div>
+    <div><details class="faq-item">
+          <summary>Combien de temps pour voir le message ?</summary>
+          <p>Le message, écrit avec des perles, apparaît après 30 minutes à 1 heure de combustion. Ne laissez jamais une bougie allumée sans surveillance.</p>
+        </details><details class="faq-item">
+          <summary>Puis-je envoyer la bougie directement à quelqu'un ?</summary>
+          <p>Oui. Cochez "C'est un cadeau". Nous vous contacterons sur WhatsApp pour le paiement par virement.</p>
+        </details><details class="faq-item">
+          <summary>Quels sont les délais de livraison ?</summary>
+          <p>La livraison est offerte partout au Maroc sous 2 à 3 jours ouvrés. <strong>Vous préparez un événement spécial ?</strong> N'hésitez pas à nous faire part de votre occasion, et nous accélérerons le traitement de votre commande.</p>
+        </details></div>
   </div>
 </section>
 

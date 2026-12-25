@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  /* Holiday touches only: the santa logo, one line of hero text and the scent note. */
+  /* Holiday touches only: the santa logo, the hero title and the scent note. */
   var day=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   var mode=(day>='2026-12-20'&&day<='2026-12-25')?'christmas':(day>='2026-12-26'&&day<='2027-01-01')?'newyear':'off';
   if(mode==='off')return;
@@ -11,6 +11,6 @@
       img.classList.add('is-festive');
     });
   }
-  var lead=document.querySelector('.hero__content .lead');
-  if(lead)lead.textContent=mode==='christmas'?'Pour les fêtes, offrez une bougie qui cache vos mots.':'Commencez l’année avec des mots qui apparaissent à la flamme.';
+  var title=document.querySelector('.hero__title');
+  if(title)title.innerHTML='Un cadeau.<br>Un message.<br><em>Une surprise.</em>';
 })();
