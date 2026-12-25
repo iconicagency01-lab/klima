@@ -121,10 +121,13 @@ const grid = document.getElementById('grid');
 grid.innerHTML = PRODUCTS.map(p => {
   const custom = p.id === 'le-secret';
   const url = custom ? 'le-secret.html' : `product.html?id=${p.id}`;
-  const img = p.img.replace('f_auto,q_auto/', 'f_auto,q_auto,c_limit,w_700/');
+  const img = p.img.replace('f_auto,q_auto/', 'f_auto,q_auto,c_limit,w_540/');
+  const srcset = [360, 540, 700].map(function(width) {
+    return img.replace('w_540/', 'w_' + width + '/') + ' ' + width + 'w';
+  }).join(', ');
   return `
   <a href="${url}" class="pcard${custom ? ' pcard--custom' : ''}">
-    <div class="pcard__media"><img src="${img}" alt="${p.name}" loading="lazy" /></div>
+    <div class="pcard__media"><img src="${img}" srcset="${srcset}" sizes="(min-width: 901px) 25vw, 48vw" width="700" height="756" decoding="async" alt="${p.name}" loading="lazy" /></div>
     <div class="pcard__info">
       <div class="pcard__name">${custom ? 'Vos propres mots' : p.name}</div>
       <div class="pcard__price">${p.price} DHS</div>
