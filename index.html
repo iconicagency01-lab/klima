@@ -17,195 +17,12 @@
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '2234756943801930');fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2234756943801930&ev=PageView&noscript=1"/></noscript>
-<style>
-:root{
-  --cream:#FCF8F5;--paper:#FFFFFF;--ink:#2A2220;--ink-soft:#6E615C;--muted:#766A64;
-  --line:#F0E6DF;--line-soft:#F7EFE9;--pink:#FC6E8E;--pink-light:#FFD1DC;--pink-dark:#D94E6A;
-  --display:'Fraunces', Georgia, serif;--body:'DM Sans', system-ui, sans-serif;
-  --ease:cubic-bezier(.22,.61,.36,1);--max:1200px;--radius:12px;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
-body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.65;font-size:16px;font-weight:400;-webkit-font-smoothing:subpixel-antialiased;overflow-x:hidden;}
-img,svg{display:block;max-width:100%}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-input{font:inherit}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--pink);color:#fff}
-
-.container{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:24px}
-@media(max-width:720px){.container{padding-inline:20px}}
-.section{padding-block:clamp(64px,10vw,140px)}
-
-.h-display{font-family:var(--display);font-weight:400;letter-spacing:-.03em;line-height:1.06;font-variation-settings:"opsz" 96;}
-.h1{font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.02}
-.h2{font-size:clamp(1.8rem,5vw,3.2rem)}
-.h-display em{font-style:italic;font-weight:400;color:var(--pink)}
-
-.eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);line-height:1.6;}
-.lead{color:var(--ink-soft);font-size:clamp(.95rem,1.5vw,1.05rem);max-width:48ch;line-height:1.75}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;border-radius:999px;background:var(--ink);color:var(--cream);font-weight:500;font-size:.86rem;letter-spacing:.02em;transition:background .35s var(--ease), color .35s var(--ease), transform .35s var(--ease);white-space:nowrap;}
-.btn:active{transform:scale(0.98);}
-.btn:hover{background:var(--pink);color:#fff;}
-.btn svg{width:14px;height:14px}
-.btn--pink{background:var(--pink);color:#fff}
-.btn--pink:hover{background:var(--ink);color:var(--cream)}
-.btn--large{padding:18px 40px;font-size:.95rem}
-@media(max-width:600px){.btn, .btn--large { width: 100%; text-align: center; }}
-
-.section-head{margin-bottom:clamp(24px,6vw,64px)}
-.section-head .h2{margin-top:12px}
-
-.header{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;border-bottom:1px solid transparent;transition:background .4s, border-color .4s, backdrop-filter .4s;}
-.header.is-scrolled{background:rgba(252,248,245,.95);backdrop-filter:blur(16px);border-bottom-color:var(--line);}
-.header.is-scrolled .logo img { filter: none; }
-.header.is-scrolled .nav a { color: var(--ink-soft); }
-.header.is-scrolled .icon-btn { color: var(--ink); }
-.header__inner{display:flex;justify-content:space-between;align-items:center;gap:12px;height:80px;}
-.logo{display:inline-flex;}
-.logo img{height:32px;width:auto;transition:filter .4s;}
-.header:not(.is-scrolled) .logo img { filter: brightness(0) invert(1); }
-.header:not(.is-scrolled) .nav a { color: #fff; }
-.header:not(.is-scrolled) .icon-btn { color: #fff; }
-.nav{display:flex;gap:32px;position:absolute;left:50%;transform:translateX(-50%);}
-.nav a{font-size:.82rem;font-weight:600;transition:color .3s;}
-.nav a:hover{color:var(--pink)}
-.header__actions{display:flex;align-items:center;gap:4px;}
-.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .25s, color .3s;}
-.icon-btn:hover{background:rgba(0,0,0,0.05)}
-.icon-btn svg{width:20px;height:20px;stroke-width:1.4}
-.burger{display:none}
-@media(max-width:900px){
-  .header__inner{height:72px}
-  .nav{display:none}
-  .burger{display:grid}
-  .logo img{height:28px;}
-}
-.mobile-nav{position:fixed;inset:0;z-index:70;background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:40px;transform:translateY(-100%);transition:transform .5s var(--ease);}
-.mobile-nav.is-open{transform:translateY(0)}
-.mobile-nav a{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.02em;padding-block:20px;border-bottom:1px solid var(--line);}
-.mobile-nav__close{position:absolute;top:16px;right:16px}
-
-.hero{position:relative;height:100svh;min-height:600px;width:100%;display:flex;align-items:center;overflow:hidden;padding-top:72px;}
-.hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom;z-index:0;}
-.hero__overlay{position:absolute;inset:0;background:linear-gradient(90deg, rgba(20,15,12,0.55) 0%, rgba(20,15,12,0.3) 40%, rgba(20,15,12,0) 60%);z-index:1;}
-.hero__content{position:relative;z-index:2;width:100%;max-width:var(--max);margin-inline:auto;padding-inline:24px;display:flex;flex-direction:column;align-items:flex-start;gap:24px;}
-.hero__title em{color:var(--pink-light)}
-.hero__title{color:#fff}
-.hero__content .lead{color:rgba(255,255,255,0.85)}
-.hero__actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;width:100%;}
-@media(max-width:900px){
-  .hero{height:100svh;align-items:flex-end;padding-bottom:12vh;}
-  .hero__bg{object-position: 85% center;}
-  .hero__overlay{background:linear-gradient(180deg, rgba(20,15,12,0.3) 0%, rgba(20,15,12,0.15) 40%, rgba(20,15,12,0.7) 80%, rgba(20,15,12,0.85) 100%);}
-  .hero__content{align-items:center;text-align:center;padding-top:0;}
-  .hero__actions{flex-direction:column;gap:12px;}
-}
-
-.story-section{background:var(--paper);border-block:1px solid var(--line);}
-.story__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,8vw,100px);align-items:center;}
-.story__visual{border-radius:var(--radius);overflow:hidden;aspect-ratio:1/1.05;background:var(--pink-light);}
-.story__visual img{width:100%;height:100%;object-fit:cover}
-.story__copy{display:flex;flex-direction:column;gap:24px}
-@media(max-width:900px){.story__grid{grid-template-columns:1fr;gap:32px}}
-
-.collection__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,48px);}
-@media(max-width:900px){.collection__grid{grid-template-columns:repeat(2,1fr);gap:20px;}}
-@media(max-width:500px){.collection__grid{grid-template-columns:1fr;gap:32px;}}
-.pcard{display:flex;flex-direction:column;position:relative;text-decoration:none;color:inherit;}
-.pcard__media{aspect-ratio:1/1.1;overflow:hidden;border-radius:8px;background:var(--pink-light);position:relative;}
-.pcard__media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
-.pcard:hover .pcard__media img{transform:scale(1.03)}
-.pcard__badge{position:absolute;top:12px;left:12px;background:var(--pink);color:#fff;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:4px;z-index:2;}
-.pcard__info{padding-top:16px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;}
-.pcard__name{font-family:var(--display);font-weight:400;font-size:1.05rem;letter-spacing:-.01em;line-height:1.3;}
-.pcard__price{font-family:var(--display);font-weight:400;font-size:.95rem;color:var(--ink-soft);white-space:nowrap;}
-.pcard__desc{font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.4;}
-.pcard__cta{margin-top:14px;font-size:.75rem;font-weight:600;color:var(--pink);display:inline-flex;align-items:center;gap:6px;transition:gap .3s;padding-block:8px;}
-.pcard:hover .pcard__cta{gap:10px;}
-.pcard__cta svg{width:12px;height:12px;}
-
-.custom{background:var(--cream);position:relative;overflow:hidden;}
-.custom::before{content:"";position:absolute;inset:0;background-color:var(--pink-light);background-image:radial-gradient(circle at 10% 20%,#FFA3BA 0%,transparent 40%),radial-gradient(circle at 90% 80%,#FFA3BA 0%,transparent 40%),radial-gradient(circle at 50% 50%,#FFB6C9 0%,transparent 50%);opacity:.4;z-index:0;}
-.custom__grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center;}
-@media(max-width:900px){.custom__grid{grid-template-columns:1fr;gap:40px}}
-.custom__copy{display:flex;flex-direction:column;gap:24px;background:var(--cream);padding:32px;border-radius:var(--radius);box-shadow:0 20px 40px -20px rgba(42,34,32,.05)}
-@media(max-width:600px){.custom__copy{padding:24px;}}
-.custom__form{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-.custom__field{display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--line);padding:12px 0;transition:border-color .3s;}
-.custom__field:focus-within{border-color:var(--pink)}
-.custom__field input{flex:1;background:none;border:0;outline:0;color:var(--ink);font-size:1rem;min-width:0;}
-.custom__field input::placeholder{color:var(--muted)}
-.custom__helper{font-size:.72rem;color:var(--muted);padding-left:2px;margin-top:-4px;margin-bottom:8px;display:flex;align-items:center;gap:6px;transition:color .3s;}
-.custom__helper.is-tight{color:var(--pink-dark);font-weight:500;}
-.custom__submit{width:100%;margin-top:4px}
-.custom__note{font-size:.72rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;}
-.custom__note svg{width:12px;height:12px;flex:none;color:var(--pink)}
-
-.candle-stage{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:10px;}
-.candle-container{position:relative;width:100%;max-width:440px;aspect-ratio:1/1;border-radius:50%;background:rgba(255,255,255,0.4);box-shadow: 0 40px 80px -20px rgba(217,78,106,0.3),inset 0 0 0 2px rgba(255,255,255,0.6),inset 0 0 20px rgba(0,0,0,0.05);padding:6px;display:flex;}
-.candle-wax{flex:1;border-radius:50%;background:radial-gradient(circle at 50% 50%, #FFFDFB 0%, #F4EADF 80%, #E8D5C5 100%);position:relative;box-shadow: inset 0 0 40px rgba(160,120,100,0.1);display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.candle-wick-wrap {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:3;}
-.candle-wick {width:4px;height:6px;background:#3A2E28;border-radius:2px;z-index:2;}
-.candle-flame {width:16px;height:24px;background:radial-gradient(ellipse at bottom, #FFC15C 0%, #FFF3D0 80%);border-radius: 50% 50% 20% 20%;box-shadow: 0 0 20px 8px rgba(255, 180, 60, 0.4);transform-origin: bottom center;animation: flicker 2s infinite alternate ease-in-out;position:absolute;bottom:4px;z-index:1;}
-@keyframes flicker {0% { transform: scale(1) rotate(-2deg); opacity: 0.9; }50% { transform: scale(1.05) rotate(2deg); opacity: 1; }100% { transform: scale(0.95) rotate(-1deg); opacity: 0.9; }}
-
-.bead-overlay {position: absolute;top: 50%;left: 50%;transform: translate(-50%, -50%);width: 72%;display: flex;flex-direction: column;align-items: center;justify-content: space-between;height: 62%;pointer-events: none;z-index: 4;}
-.bead-group {display: flex;flex-direction: column;gap: 6px;align-items: center;width: 100%;}
-.bead-word-row {display: flex;justify-content: center;gap: 4px;width: 100%;min-height: 20px;}
-.bead{width:22px;height:22px;border-radius:50%;background:#FCF8F5;display:grid;place-items:center;font-family:var(--body);font-weight:600;font-size:11px;color:var(--ink);box-shadow:inset -1px -1px 3px rgba(0,0,0,0.15),inset 1px 1px 2px rgba(255,255,255,0.9),0 2px 4px rgba(0,0,0,0.1);flex:none;}
-@media(max-width:400px){ .bead{width:18px;height:18px;font-size:9px;} .bead-word-row { gap: 3px; } }
-.bead--ghost{opacity:0.2;box-shadow:none;background:transparent;color:var(--ink);}
-@media(max-width:900px){
-  .custom__grid{display:flex;flex-direction:column;gap:32px;}
-  .custom__copy{order:2;width:100%;}
-  .candle-stage{order:-1;width:100%;max-width:400px;margin-inline:auto;}
-}
-
-.final-cta{background:var(--pink);color:#fff;text-align:center;padding-block:clamp(64px,10vw,120px);}
-.final-cta .h-display{color:#fff;margin-bottom:24px;}
-.final-cta .eyebrow{color:rgba(255,255,255,.7);}
-.final-cta p{color:rgba(255,255,255,.9);margin-inline:auto;margin-bottom:36px;max-width:45ch;}
-.final-cta .btn{background:#fff;color:var(--pink);box-shadow:0 10px 30px rgba(0,0,0,.1);}
-.final-cta .btn:hover{background:var(--ink);color:#fff;transform:translateY(-2px);}
-
-.footer{background:var(--cream);padding-block:clamp(48px,8vw,96px) 32px;border-top:1px solid var(--line);}
-.footer__grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;}
-@media(max-width:900px){.footer__grid{grid-template-columns:1fr 1fr;gap:32px}}
-@media(max-width:480px){.footer__grid{grid-template-columns:1fr}}
-.footer__logo{height:28px;width:auto;margin-bottom:20px}
-.footer__about{font-size:.85rem;color:var(--ink-soft);max-width:32ch;line-height:1.7;margin-bottom:24px}
-.footer h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:600;margin-bottom:20px;}
-.footer ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-.footer ul a{font-size:.85rem;color:var(--ink-soft);transition:color .25s}
-.footer ul a:hover{color:var(--pink)}
-.footer__social{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--ink-soft);font-weight:500;transition:color .25s;}
-.footer__social:hover{color:var(--pink)}
-.footer__social svg{width:16px;height:16px}
-.footer__bottom{padding-top:32px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);}
-.footer__bottom a {color: var(--ink-soft);text-decoration: underline;margin-left: 12px;transition: color .2s;}
-.footer__bottom a:hover {color: var(--pink);}
-.footer__bottom-links {display: flex;flex-wrap: wrap;align-items:center;gap: 12px;}
-
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-
-.scent-mention{font-size:.85rem;color:var(--muted);font-style:italic;margin-top:4px;}
-
-.wa-float {position: fixed;bottom: 24px;right: 20px;z-index: 85;width: 52px;height: 52px;border-radius: 50%;background: #25D366;display: grid;place-items: center;box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);transition: transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s;text-decoration: none;}
-.wa-float:hover {transform: scale(1.08);box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);}
-.wa-float svg {width: 26px;height: 26px;color: #fff;fill: #fff;}
-@media(max-width: 600px) {.wa-float {bottom: 20px;right: 16px;width: 48px;height: 48px;}.wa-float svg {width: 24px;height: 24px;}}
-</style>
-<link rel="stylesheet" href="festive-edition.css" />
-<link rel="stylesheet" href="site.css" />
+<link rel="stylesheet" href="klima.css" />
 </head>
 <body>
 
@@ -242,78 +59,33 @@ a{color:inherit;text-decoration:none}
 <main>
 
 <section class="hero">
-  <img class="hero__bg" src="https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png" alt="Bougie KLIMA" />
-  <div class="hero__overlay"></div>
+  <img class="hero__bg" src="https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png" alt="Bougie KLIMA dans son coffret cadeau" />
   <div class="hero__content">
-    <h1 class="h-display h1 hero__title reveal">
-      Dites-le<br>en <em>secret.</em>
-    </h1>
-    <p class="lead reveal" style="font-size:1.1rem;">
-      Une bougie avec un message caché dans la cire.<br>
-      Allumez-la, et les mots apparaissent lentement.
-    </p>
-    <div class="hero__actions reveal">
-      <a href="le-secret.html" class="btn btn--pink btn--large">
-        Écrire votre message
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a href="collection.html" class="btn" style="background:rgba(255,255,255,0.15); color:#fff; backdrop-filter:blur(4px);">
-        Voir les messages
-      </a>
+    <h1 class="h-display hero__title" aria-label="Dites-le en secret">Dites-le en<span class="beadword"><b style="--i:0" aria-hidden="true">S</b><b style="--i:1" aria-hidden="true">E</b><b style="--i:2" aria-hidden="true">C</b><b style="--i:3" aria-hidden="true">R</b><b style="--i:4" aria-hidden="true">E</b><b style="--i:5" aria-hidden="true">T</b></span></h1>
+    <p class="lead">Une bougie avec un message caché. Allumez-la, les mots apparaissent.</p>
+    <div class="hero__actions">
+      <a href="le-secret.html" class="btn">Écrire mon message</a>
+      <a href="collection.html" class="link-quiet">Voir la collection</a>
     </div>
-    <p class="hero-reassure">Livraison offerte partout au Maroc en 2 à 3 jours · Paiement à la livraison</p>
   </div>
 </section>
 
-<section class="steps3" aria-label="Comment ça marche">
-  <ol class="container">
-    <li><h3>1. Écrivez</h3><p>Choisissez un message ou créez le vôtre.</p></li>
-    <li><h3>2. Allumez</h3><p>Comme une bougie tout à fait ordinaire.</p></li>
-    <li><h3>3. Découvrez</h3><p>Après 30 minutes à 1 heure, les mots apparaissent.</p></li>
-  </ol>
-</section>
-
-<section class="section story-section">
-  <div class="container story__grid">
-    <div class="story__visual reveal">
-      <img src="https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto/v1794509008/you_are_my_soulmate.jpg" alt="Le moment de la révélation" />
-    </div>
-    <div class="story__copy">
-      <span class="eyebrow reveal">Le cadeau parfait</span>
-      <h2 class="h-display h2 reveal">
-        Il y a des mots<br>qui méritent mieux<br>qu'un message.
-      </h2>
-      <p class="lead reveal">
-        Un mot d'amour. Un remerciement. Une blague entre vous.
-        Ce que vous n'osez pas dire à voix haute, offrez-le en secret.
-      </p>
-      <p class="lead reveal" style="margin-top:-8px;font-size:.92rem;opacity:.75;">
-        Parce que le plus beau des cadeaux, c'est le moment où l'autre découvre ce que vous avez caché.
-      </p>
-      </div>
-  </div>
-</section>
-
-<section class="section" id="collection" style="padding-top:0">
+<section class="section" id="collection">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">La collection</span>
-      <h2 class="h-display h2">Choisissez un message.</h2>
-    </div>
+    <h2 class="h-display h2 section-title">Choisissez un message</h2>
     <div class="collection__grid" id="grid"></div>
   </div>
 </section>
 
 <section class="section custom" id="custom">
   <div class="container custom__grid">
-    <div class="custom__copy reveal">
+    <div class="custom__copy">
       <span class="eyebrow">Le Secret · 250 DHS</span>
       <h2 class="h-display h2">
         Écrivez les mots.<br>On les cache.
       </h2>
       <p class="lead">
-        Un mot d'amour. Un remerciement. Une blague entre vous.
-        Jusqu'à 32 caractères — on coule la bougie autour de vos mots.
+        Jusqu'à 32 caractères. Nous les relisons avant de couler la bougie.
       </p>
       <form class="custom__form" action="le-secret.html" method="GET" onsubmit="return handleCustomBuilder(event)">
         <div class="custom__field">
@@ -330,7 +102,7 @@ a{color:inherit;text-decoration:none}
       </form>
     </div>
 
-    <div class="candle-stage reveal">
+    <div class="candle-stage">
       <div class="candle-container">
         <div class="candle-wax">
           <div class="candle-wick-wrap">
@@ -353,20 +125,17 @@ a{color:inherit;text-decoration:none}
   </div>
 </section>
 
-<section class="final-cta">
-  <div class="container">
-    <span class="eyebrow reveal">Le cadeau parfait</span>
-    <h2 class="h-display h2 reveal" style="margin-top:12px;">
-      Et vous,<br>qu'allez-vous lui dire ?
-    </h2>
-    <p class="lead reveal">
-      Créez une bougie avec un message que seule la personne aimée trouvera.
-      Coulée à la main, emballée, entièrement à vous.
-    </p>
-    <a href="le-secret.html" class="btn btn--large reveal">
-      Créer votre bougie
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
+<section class="section">
+  <div class="container story__grid">
+    <div class="story__visual"><img src="https://res.cloudinary.com/bba7rzw5/image/upload/f_auto,q_auto,c_limit,w_1100/v1794509008/you_are_my_soulmate.jpg" alt="Bougie allumée qui révèle You are my soulmate" loading="lazy" /></div>
+    <div>
+      <h2 class="h-display h2">Il y a des mots qui méritent mieux qu'un message.</h2>
+      <ol class="steps">
+        <li><span>1</span><div>Choisissez un message, ou écrivez le vôtre.</div></li>
+        <li><span>2</span><div>Offrez la bougie. Rien ne se voit.</div></li>
+        <li><span>3</span><div>Elle s'allume, et après 30 minutes à 1 heure les mots apparaissent.</div></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -440,24 +209,16 @@ const PRODUCTS = [
 
 const grid = document.getElementById('grid');
 grid.innerHTML = PRODUCTS.map(p => {
-  const isCustom = p.id === 'le-secret';
-  const linkUrl = isCustom ? 'le-secret.html' : `product.html?id=${p.id}`;
+  const custom = p.id === 'le-secret';
+  const url = custom ? 'le-secret.html' : `product.html?id=${p.id}`;
+  const img = p.img.replace('f_auto,q_auto/', 'f_auto,q_auto,c_limit,w_700/');
   return `
-  <a href="${linkUrl}" class="pcard reveal">
-    <div class="pcard__media">
-      ${isCustom ? '<span class="pcard__badge">Le plus offert</span>' : ''}
-      <img src="${p.img}" alt="${p.name}" loading="lazy" />
-    </div>
+  <a href="${url}" class="pcard${custom ? ' pcard--custom' : ''}">
+    <div class="pcard__media"><img src="${img}" alt="${p.name}" loading="lazy" /></div>
     <div class="pcard__info">
-      <div>
-        <div class="pcard__name">${p.name}</div>
-        <div class="pcard__desc">${p.desc}</div>
-      </div>
+      <div class="pcard__name">${custom ? 'Vos propres mots' : p.name}</div>
       <div class="pcard__price">${p.price} DHS</div>
-    </div>
-    <div class="pcard__cta">
-      Voir le message
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      ${custom ? '<span class="link-quiet">Écrire mon message</span>' : ''}
     </div>
   </a>`;
 }).join('');
@@ -471,10 +232,6 @@ document.getElementById('burger').onclick = () => mobileNav.classList.add('is-op
 document.getElementById('closeNav').onclick = () => mobileNav.classList.remove('is-open');
 mobileNav.querySelectorAll('a').forEach(a => a.onclick = () => mobileNav.classList.remove('is-open'));
 
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 const customInput = document.getElementById('customInput');
 const lineHelper = document.getElementById('lineHelper');

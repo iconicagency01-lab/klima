@@ -17,98 +17,12 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '2234756943801930');fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2234756943801930&ev=PageView&noscript=1"/></noscript>
-<style>
-:root{
-  --cream:#FCF8F5;--paper:#FFFFFF;--ink:#2A2220;--ink-soft:#6E615C;--muted:#766A64;
-  --line:#F0E6DF;--line-soft:#F7EFE9;--pink:#FC6E8E;--pink-light:#FFD1DC;--pink-dark:#D94E6A;
-  --display:'Fraunces', Georgia, serif;--body:'DM Sans', system-ui, sans-serif;
-  --ease:cubic-bezier(.22,.61,.36,1);--max:1300px;--radius:12px;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
-body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.65;font-size:16px;font-weight:400;-webkit-font-smoothing:subpixel-antialiased;overflow-x:hidden;}
-img,svg{display:block;max-width:100%}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-input{font:inherit}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--pink);color:#fff}
-
-.container{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:24px}
-@media(max-width:720px){.container{padding-inline:20px}}
-.section{padding-block:clamp(64px,10vw,100px)}
-.h-display{font-family:var(--display);font-weight:400;letter-spacing:-.03em;line-height:1.06;font-variation-settings:"opsz" 96;}
-.h1{font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.1;}
-.h2{font-size:clamp(1.8rem,4vw,2.8rem);}
-.h-display em{font-style:italic;font-weight:400;color:var(--pink)}
-.eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);line-height:1.6;}
-.lead{color:var(--ink-soft);font-size:1.05rem;line-height:1.75;max-width:48ch;}
-
-.header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(252,248,245,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);}
-.header__inner{display:flex;justify-content:space-between;align-items:center;gap:16px;height:80px;max-width:var(--max);margin-inline:auto;padding-inline:24px;}
-.logo{flex-shrink:0;}
-.logo img{height:32px;width:auto;}
-.nav{display:flex;gap:32px;}
-.nav a{font-size:.82rem;font-weight:600;color:var(--ink-soft);transition:color .3s;white-space:nowrap;}
-.nav a:hover{color:var(--pink)}
-.header__actions{display:flex;align-items:center;gap:4px;flex-shrink:0;}
-.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .25s;flex-shrink:0;}
-.icon-btn:hover{background:rgba(0,0,0,0.05)}
-.icon-btn svg{width:20px;height:20px;stroke-width:1.4;}
-
-@media(max-width:900px){
-  .header__inner{height:64px;gap:8px;}
-  .nav{display:none;}
-  .logo img{height:26px;}
-}
-
-.collection__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,48px);}
-@media(max-width:900px){.collection__grid{grid-template-columns:repeat(2,1fr);gap:20px;}}
-@media(max-width:500px){.collection__grid{grid-template-columns:1fr;gap:32px;}}
-.pcard{display:flex;flex-direction:column;position:relative;text-decoration:none;color:inherit;}
-.pcard__media{aspect-ratio:1/1.1;overflow:hidden;border-radius:8px;background:var(--pink-light);position:relative;}
-.pcard__media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
-.pcard:hover .pcard__media img{transform:scale(1.03)}
-.pcard__badge{position:absolute;top:12px;left:12px;background:var(--pink);color:#fff;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:4px;z-index:2;}
-.pcard__info{padding-top:16px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;}
-.pcard__name{font-family:var(--display);font-weight:400;font-size:1.05rem;letter-spacing:-.01em;line-height:1.3;}
-.pcard__price{font-family:var(--display);font-weight:400;font-size:.95rem;color:var(--ink-soft);white-space:nowrap;}
-.pcard__desc{font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.4;}
-.pcard__cta{margin-top:14px;font-size:.75rem;font-weight:600;color:var(--pink);display:inline-flex;align-items:center;gap:6px;transition:gap .3s;padding-block:8px;}
-.pcard:hover .pcard__cta{gap:10px;}
-.pcard__cta svg{width:12px;height:12px;}
-
-.footer{background:var(--cream);padding-block:48px 32px;border-top:1px solid var(--line);margin-top:64px;}
-.footer__grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;}
-@media(max-width:900px){.footer__grid{grid-template-columns:1fr 1fr;gap:32px}}
-@media(max-width:480px){.footer__grid{grid-template-columns:1fr}}
-.footer__logo{height:28px;width:auto;margin-bottom:20px}
-.footer__about{font-size:.85rem;color:var(--ink-soft);max-width:32ch;line-height:1.7;margin-bottom:24px}
-.footer h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:600;margin-bottom:20px;}
-.footer ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-.footer ul a{font-size:.85rem;color:var(--ink-soft);transition:color .25s}
-.footer ul a:hover{color:var(--pink)}
-.footer__social{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--ink-soft);font-weight:500;transition:color .25s;}
-.footer__social:hover{color:var(--pink)}
-.footer__social svg{width:16px;height:16px}
-.footer__bottom{padding-top:32px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);}
-.footer__bottom a {color: var(--ink-soft);text-decoration: underline;margin-left: 12px;transition: color .2s;}
-.footer__bottom a:hover {color: var(--pink);}
-.footer__bottom-links {display: flex;flex-wrap: wrap;align-items:center;gap: 12px;}
-
-.scent-subtitle{font-size:.85rem;color:var(--muted);font-style:italic;margin-top:8px;}
-
-.wa-float {position: fixed;bottom: 24px;right: 20px;z-index: 85;width: 52px;height: 52px;border-radius: 50%;background: #25D366;display: grid;place-items: center;box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);transition: transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s;text-decoration: none;}
-.wa-float:hover {transform: scale(1.08);box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);}
-.wa-float svg {width: 26px;height: 26px;color: #fff;fill: #fff;}
-@media(max-width: 600px) {.wa-float {bottom: 20px;right: 16px;width: 48px;height: 48px;}.wa-float svg {width: 24px;height: 24px;}}
-</style>
-<link rel="stylesheet" href="festive-edition.css" />
-<link rel="stylesheet" href="site.css" />
+<link rel="stylesheet" href="klima.css" />
 </head>
 <body>
 
@@ -130,9 +44,9 @@ a{color:inherit;text-decoration:none}
   </div>
 </header>
 
-<main class="container section" style="padding-top:120px;">
+<main class="container section">
   <span class="eyebrow">La collection</span>
-  <h1 class="h-display h1" style="margin-top:12px;">Tous nos messages.</h1>
+  <h1 class="h-display h1" style="margin-top:12px;">Tous nos messages</h1>
   <p class="lead" style="margin-top:16px;">Choisissez un message prêt à offrir, ou créez le vôtre.</p>
   <div class="collection__grid" id="grid" style="margin-top:48px;"></div>
 </main>
@@ -205,25 +119,16 @@ const PRODUCTS = [
 
 const grid = document.getElementById('grid');
 grid.innerHTML = PRODUCTS.map(p => {
-  const isCustom = p.id === 'le-secret';
-  const linkUrl = isCustom ? 'le-secret.html' : `product.html?id=${p.id}`;
-  
+  const custom = p.id === 'le-secret';
+  const url = custom ? 'le-secret.html' : `product.html?id=${p.id}`;
+  const img = p.img.replace('f_auto,q_auto/', 'f_auto,q_auto,c_limit,w_700/');
   return `
-  <a href="${linkUrl}" class="pcard reveal">
-    <div class="pcard__media">
-      ${isCustom ? '<span class="pcard__badge">Le plus offert</span>' : ''}
-      <img src="${p.img}" alt="${p.name}" loading="lazy" />
-    </div>
+  <a href="${url}" class="pcard${custom ? ' pcard--custom' : ''}">
+    <div class="pcard__media"><img src="${img}" alt="${p.name}" loading="lazy" /></div>
     <div class="pcard__info">
-      <div>
-        <div class="pcard__name">${p.name}</div>
-        <div class="pcard__desc">${p.desc}</div>
-      </div>
+      <div class="pcard__name">${custom ? 'Vos propres mots' : p.name}</div>
       <div class="pcard__price">${p.price} DHS</div>
-    </div>
-    <div class="pcard__cta">
-      Voir le message
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      ${custom ? '<span class="link-quiet">Écrire mon message</span>' : ''}
     </div>
   </a>`;
 }).join('');
