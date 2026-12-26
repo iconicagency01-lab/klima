@@ -251,3 +251,6 @@ body.klima-festive .scent-block,body.klima-newyear .scent-block{display:block}
   .secret-page .preview-box{padding:12px}
   .secret-page .preview-box .candle-stage{max-width:310px}
 }
+
+.bead-arc{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bead-arc .bead{position:absolute}
