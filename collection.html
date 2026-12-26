@@ -17,12 +17,17 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '2234756943801930');fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2234756943801930&ev=PageView&noscript=1"/></noscript>
 <link rel="stylesheet" href="klima.css" />
+<meta name="theme-color" content="#5E1424" />
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/bba7rzw5/image/upload/v1797785977/ff89a3_1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://klimabougies.com/collection" />
+<meta property="og:url" content="https://klimabougies.com/collection" />
 </head>
 <body>
 
@@ -126,6 +131,7 @@ grid.innerHTML = PRODUCTS.map(p => {
   <a href="${url}" class="pcard${custom ? ' pcard--custom' : ''}">
     <div class="pcard__media"><img src="${img}" alt="${p.name}" loading="lazy" /></div>
     <div class="pcard__info">
+      ${custom ? '<span class="tag">Le plus offert</span>' : ''}
       <div class="pcard__name">${custom ? 'Vos propres mots' : p.name}</div>
       <div class="pcard__price">${p.price} DHS</div>
       ${custom ? '<span class="link-quiet">Écrire mon message</span>' : ''}
