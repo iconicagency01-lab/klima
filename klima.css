@@ -228,15 +228,22 @@ body.klima-festive .scent-block,body.klima-newyear .scent-block{display:block}
 .how-line{font-size:.95rem;color:var(--ink-soft)}
 .field-hint{font-size:.8rem;color:var(--muted)}
 
-/* Le Secret on phones: visitors from ads reach the text field sooner */
+/* Le Secret on phones: small square photo, preview above the field so the keyboard never hides it */
 @media(max-width:900px){
+  .secret-page .header{position:relative}
   .secret-page .product-layout{gap:14px}
-  .secret-page .product-image>img{aspect-ratio:4/3}
+  .secret-page .product-image>img{width:min(66vw,300px);margin-inline:auto;aspect-ratio:1/1}
   .secret-page .product-info{gap:8px}
   .secret-page .breadcrumb{display:none}
-  .secret-page .custom__field{order:1}
-  .secret-page .custom__helper{order:2}
-  .secret-page .preview-box{order:3}
+  .secret-page .tag{align-self:center}
+  .secret-page .product-title,.secret-page .product-price,.secret-page .how-line{text-align:center}
+  .secret-page .builder-section{gap:8px}
+  .secret-page .preview-box{order:1;padding:8px}
+  .secret-page .preview-box .candle-stage{max-width:240px}
+  .secret-page.is-typing .preview-box .candle-stage{max-width:min(240px,calc(var(--visible,600px) - 110px))}
+  .secret-page.is-typing .wa-float{display:none}
+  .secret-page .custom__field{order:2}
+  .secret-page .custom__helper{order:3}
   .secret-page .builder-intro{order:4;text-align:center}
   .secret-page .examples{order:5}
 }
