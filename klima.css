@@ -237,7 +237,6 @@ body.klima-festive .scent-block,body.klima-newyear .scent-block{display:block}
   .secret-page .builder-section{gap:8px}
   .secret-page .preview-box{order:1;padding:8px}
   .secret-page .preview-box .candle-stage{max-width:240px}
-  .secret-page.is-typing .preview-box .candle-stage{max-width:min(240px,calc(var(--visible,600px) - 110px))}
   .secret-page.is-typing .wa-float{display:none}
   .secret-page .custom__field{order:2}
   .secret-page .custom__helper{order:3}
@@ -251,10 +250,8 @@ body.klima-festive .scent-block,body.klima-newyear .scent-block{display:block}
 
 .bead-arc{position:absolute;inset:0;z-index:4;pointer-events:none}
 .bead-arc .bead{position:absolute}
-/* square candle preview, compact only while the keyboard is open */
+/* square candle preview, same size whether or not the keyboard is open */
 @media(max-width:900px){
   .secret-page .preview-box{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center}
   .secret-page .preview-box .candle-stage{width:100%;max-width:300px}
-  .secret-page.is-typing .preview-box{aspect-ratio:auto}
-  .secret-page.is-typing .preview-box .candle-stage{max-width:min(240px,calc(var(--visible,600px) - 110px))}
 }

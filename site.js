@@ -23,7 +23,9 @@
     ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))found.push(k.slice(4)+'='+q.get(k).slice(0,80));});
     if(q.get('fbclid'))found.push('clic Meta (fbclid)');
     if(document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)found.push('referrer='+h);}
-    if(found.length)localStorage.setItem('klimaSource',found.join(' | '));
+    var isAd=q.get('utm_source')||q.get('utm_campaign')||q.get('fbclid');
+    /* an ad tag is never replaced by a later visit that only has a referrer */
+    if(found.length&&(isAd||!/utm|campaign=|source=|fbclid/.test(localStorage.getItem('klimaSource')||'')))localStorage.setItem('klimaSource',found.join(' | '));
   }catch(e){}
   window.klimaSource=function(){try{return localStorage.getItem('klimaSource')||'direct / inconnu';}catch(e){return 'inconnu';}};
 
