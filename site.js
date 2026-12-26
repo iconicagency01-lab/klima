@@ -56,14 +56,20 @@
     return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg);
   };
 
-  /* The reveal video only downloads and plays once it is on screen */
-  document.querySelectorAll('video.reveal').forEach(function(v){
-    function load(){if(!v.getAttribute('src'))v.src=v.getAttribute('data-src');}
-    function play(){load();var p=v.play();if(p)p.catch(function(){v.controls=true;});}
-    v.muted=true;
-    v.addEventListener('click',function(){if(v.paused)play();else v.pause();});
-    if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){load();v.controls=true;return;}
-    new IntersectionObserver(function(e){if(e[0].isIntersecting)play();else v.pause();},{threshold:0.35}).observe(v);
+  /* Candle photo with a "watch" button: the video only downloads when asked for */
+  document.querySelectorAll('.media').forEach(function(box){
+    var img=box.querySelector('img'),v=box.querySelector('video'),btn=box.querySelector('.media__btn');
+    if(!img||!v||!btn)return;
+    btn.addEventListener('click',function(){
+      var on=v.hidden;
+      v.hidden=!on;img.style.visibility=on?'hidden':'';
+      btn.firstElementChild.textContent=on?'✕':'▶';
+      btn.querySelector('.media__label').textContent=on?'Fermer':'Voir le message apparaître';
+      if(!on){v.pause();return;}
+      if(!v.getAttribute('src'))v.src=v.getAttribute('data-src');
+      v.muted=true;v.currentTime=0;
+      var p=v.play();if(p)p.catch(function(){v.controls=true;});
+    });
   });
 
   /* Phone numbers: Moroccan 05/06/07 or an international number */
