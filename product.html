@@ -12,12 +12,15 @@
 <meta property="og:type" content="product" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '2234756943801930');fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2234756943801930&ev=PageView&noscript=1"/></noscript>
 <link rel="stylesheet" href="klima.css" />
+<meta name="theme-color" content="#5E1424" />
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/bba7rzw5/image/upload/v1797785977/ff89a3_1.png" />
+<meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
@@ -53,6 +56,7 @@
 
       <p class="scent-block">Parfum : cannelle et vanille</p>
       <p class="lead" id="productDesc"></p>
+      <p class="how-line">Le message est caché sous la cire et apparaît après 30 minutes à 1 heure de flamme. La bougie arrive emballée en cadeau, avec une carte.</p>
 
       <form class="checkout-form" id="orderForm" onsubmit="handleOrder(event)">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
@@ -60,20 +64,21 @@
         
         <div class="form-group">
           <label for="name">Votre nom complet *</label>
-          <input type="text" id="name" name="name" required placeholder="Ex: Sarah Bennani" />
+          <input type="text" id="name" name="name" required placeholder="Ex: Sarah Bennani" autocomplete="name" />
         </div>
         <div class="form-group">
           <label for="phone">Votre numéro de téléphone *</label>
-          <input type="tel" id="phone" name="phone" required placeholder="06 XX XX XX XX" />
+          <input type="tel" id="phone" name="phone" required placeholder="06 XX XX XX XX" autocomplete="tel" />
+          <small class="field-hint">Pour confirmer votre commande et organiser la livraison.</small>
         </div>
         <div class="form-group">
           <label for="address">Adresse de livraison *</label>
-          <input type="text" id="address" name="address" required placeholder="Rue, quartier, numéro" />
+          <input type="text" id="address" name="address" required placeholder="Rue, quartier, numéro" autocomplete="street-address" />
         </div>
         <div class="form-row">
           <div class="form-group">
             <label for="city">Ville *</label>
-            <input type="text" id="city" name="city" required placeholder="Ex: Casablanca" />
+            <input type="text" id="city" name="city" required placeholder="Ex: Casablanca" autocomplete="address-level2" />
           </div>
         </div>
 
@@ -85,27 +90,27 @@
         <div class="gift-fields" id="giftFields">
           <div class="form-group">
             <label for="recipientName">Nom de la personne *</label>
-            <input type="text" id="recipientName" name="recipientName" placeholder="Ex: Yassine" />
+            <input type="text" id="recipientName" name="recipientName" placeholder="Ex: Yassine" autocomplete="off" />
           </div>
           <div class="form-group">
             <label for="recipientPhone">Téléphone de la personne *</label>
-            <input type="tel" id="recipientPhone" name="recipientPhone" placeholder="06 XX XX XX XX" />
+            <input type="tel" id="recipientPhone" name="recipientPhone" placeholder="06 XX XX XX XX" autocomplete="off" />
           </div>
           <div class="form-group">
             <label for="recipientAddress">Adresse de livraison *</label>
-            <input type="text" id="recipientAddress" name="recipientAddress" placeholder="Rue, quartier, numéro" />
+            <input type="text" id="recipientAddress" name="recipientAddress" placeholder="Rue, quartier, numéro" autocomplete="off" />
           </div>
           <div class="form-group">
             <label for="recipientCity">Ville *</label>
-            <input type="text" id="recipientCity" name="recipientCity" placeholder="Ex: Marrakech" />
+            <input type="text" id="recipientCity" name="recipientCity" placeholder="Ex: Marrakech" autocomplete="off" />
           </div>
         </div>
 
         <div class="action-row">
           <div class="qty-selector">
-            <button type="button" onclick="updateQty(-1)">−</button>
+            <button type="button" onclick="updateQty(-1)" aria-label="Diminuer la quantité">−</button>
             <span id="qtyDisplay">1</span>
-            <button type="button" onclick="updateQty(1)">+</button>
+            <button type="button" onclick="updateQty(1)" aria-label="Augmenter la quantité">+</button>
           </div>
           <button type="submit" class="btn btn--pink btn--large" id="submitBtn">
             Confirmer la commande
@@ -220,7 +225,12 @@ if (product) {
   document.getElementById('productPrice').textContent = product.price + ' DHS';
   document.getElementById('productDesc').textContent = product.desc;
   
-  document.title = 'KLIMA — ' + product.name;
+  document.title = product.name + ', bougie à message caché — KLIMA';
+  const pageUrl = 'https://klimabougies.com/product?id=' + encodeURIComponent(productId);
+  const link = document.createElement('link'); link.rel = 'canonical'; link.href = pageUrl; document.head.appendChild(link);
+  const ld = document.createElement('script'); ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'Product',name:product.name,description:product.desc,image:product.img,brand:{'@type':'Brand',name:'KLIMA'},offers:{'@type':'Offer',price:product.price,priceCurrency:'MAD',availability:'https://schema.org/InStock',url:pageUrl}});
+  document.head.appendChild(ld);
 
   if (typeof fbq === 'function') {
     fbq('track', 'ViewContent', { content_name: product.name, content_ids: [productId], content_type: 'product', value: product.price, currency: 'MAD' });

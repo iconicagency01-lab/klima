@@ -48,10 +48,10 @@
 
   /* Announcement bar. The New Year deadline drops off by itself after 28 December 2026. */
   var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  var bar=document.createElement('p');
+  var bar=document.getElementById('klima-bar')||document.createElement('p');
   bar.id='klima-bar';
   bar.textContent=(today>='2026-12-24'&&today<='2026-12-28')
     ?'Livraison offerte. Pour le Nouvel An, commandez au plus tard le lundi 28.'
     :'Livraison offerte partout au Maroc';
-  document.body.insertBefore(bar,document.body.firstChild);
+  if(!bar.parentNode)document.body.insertBefore(bar,document.body.firstChild);
 })();
