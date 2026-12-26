@@ -227,3 +227,6 @@ body.klima-festive .scent-block,body.klima-newyear .scent-block{display:block}
 .tag{align-self:flex-start;display:inline-block;background:var(--blush);color:var(--wine);font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:var(--radius)}
 .how-line{font-size:.95rem;color:var(--ink-soft)}
 .field-hint{font-size:.8rem;color:var(--muted)}
+
+.bead-arc{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bead-arc .bead{position:absolute}
