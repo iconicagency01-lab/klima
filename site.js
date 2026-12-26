@@ -29,6 +29,16 @@
   }catch(e){}
   window.klimaSource=function(){try{return localStorage.getItem('klimaSource')||'direct / inconnu';}catch(e){return 'inconnu';}};
 
+  /* A ready-written WhatsApp confirmation, sent along with each order */
+  window.klimaConfirmLink=function(o){
+    var n=String(o.phone||'').replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'212');
+    var msg='Bonjour '+o.name+', ici KLIMA. Nous avons bien reçu votre commande '+o.orderId+' : '+o.quantity+' × '+o.productName
+      +(o.customMessage?' (message : « '+o.customMessage+' »)':'')+', '+o.totalPrice+' DH. '
+      +(o.isGift===true?'Livraison du cadeau à '+o.recipientCity+' sous 2 à 3 jours ouvrés, paiement par virement.':'Livraison à '+o.city+' sous 2 à 3 jours ouvrés, paiement à la livraison.')
+      +' Vous confirmez ?';
+    return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg);
+  };
+
   /* Phone numbers: Moroccan 05/06/07 or an international number */
   var tels=document.querySelectorAll('input[type="tel"]');
   function checkPhone(el){

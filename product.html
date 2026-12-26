@@ -288,6 +288,8 @@ function handleOrder(e) {
   submitBtn.textContent = 'Envoi en cours…';
   submitBtn.disabled = true;
 
+  if (window.klimaConfirmLink) data.confirmer_sur_whatsapp = klimaConfirmLink(data);
+
   fetch('https://formspree.io/f/xqpqadgk', {
     method: 'POST',
     headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
