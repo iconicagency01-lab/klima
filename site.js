@@ -31,13 +31,40 @@
 
   /* A ready-written WhatsApp confirmation, sent along with each order */
   window.klimaConfirmLink=function(o){
+    var gift=o.isGift===true, custom=!!o.customMessage;
     var n=String(o.phone||'').replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'212');
-    var msg='Bonjour '+o.name+', ici KLIMA. Nous avons bien reçu votre commande '+o.orderId+' : '+o.quantity+' × '+o.productName
-      +(o.customMessage?' (message : « '+o.customMessage+' »)':'')+', '+o.totalPrice+' DH. '
-      +(o.isGift===true?'Livraison du cadeau à '+o.recipientCity+' sous 2 à 3 jours ouvrés, paiement par virement.':'Livraison à '+o.city+' sous 2 à 3 jours ouvrés, paiement à la livraison.')
-      +' Vous confirmez ?';
+    var msg=[
+      'Bonjour '+String(o.name||'').trim().split(/\s+/)[0]+' ! 😊','',
+      'Merci pour votre commande et pour votre confiance envers KLIMA.','',
+      'Avant de lancer la préparation de votre bougie, nous souhaitons confirmer avec vous les détails suivants :','',
+      '🕯️ Votre commande',
+      '- Produit : '+(custom?'Le Secret – Bougie personnalisée':o.productName+' – Bougie à message caché'),
+      custom?'- Message : « '+o.customMessage.toUpperCase()+' »':null,
+      '- Quantité : '+o.quantity+(o.quantity>1?' bougies':' bougie'),
+      '- Total à régler '+(gift?'par virement':'à la livraison')+' : '+o.totalPrice+' DH','',
+      '📦 Livraison',
+      '- Destinataire : '+(gift?o.recipientName:o.name),
+      '- Téléphone : '+(gift?o.recipientPhone:o.phone),
+      '- Adresse : '+(gift?o.recipientAddress:o.address),
+      '- Ville : '+(gift?o.recipientCity:o.city),
+      '- Frais de livraison : Offerts',
+      '- Délai estimé : Jusqu\'à 3 jours après confirmation.','',
+      'Si toutes les informations sont correctes, merci de répondre « OUI, JE CONFIRME » afin que nous puissions lancer la préparation de votre bougie.','',
+      'À très bientôt,',
+      'L\'équipe KLIMA'
+    ].filter(function(l){return l!==null;}).join('\n');
     return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg);
   };
+
+  /* The reveal video only downloads and plays once it is on screen */
+  document.querySelectorAll('video.reveal').forEach(function(v){
+    function load(){if(!v.getAttribute('src'))v.src=v.getAttribute('data-src');}
+    function play(){load();var p=v.play();if(p)p.catch(function(){v.controls=true;});}
+    v.muted=true;
+    v.addEventListener('click',function(){if(v.paused)play();else v.pause();});
+    if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){load();v.controls=true;return;}
+    new IntersectionObserver(function(e){if(e[0].isIntersecting)play();else v.pause();},{threshold:0.35}).observe(v);
+  });
 
   /* Phone numbers: Moroccan 05/06/07 or an international number */
   var tels=document.querySelectorAll('input[type="tel"]');

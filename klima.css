@@ -125,7 +125,9 @@ main.section[style]{padding-top:56px!important}
 /* story and steps */
 .story__grid{display:grid;gap:32px;align-items:center}
 @media(min-width:901px){.story__grid{grid-template-columns:1fr 1fr;gap:72px}}
-.story__visual img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius)}
+.story__visual img,video.reveal{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);background:#111}
+.reveal-block{margin:0}
+.reveal-block figcaption{margin-top:8px;font-size:.875rem;text-align:center;opacity:.8}
 .steps{list-style:none;margin-top:24px}
 .steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding-block:14px;border-top:1px solid var(--line)}
 .steps li>span{font-weight:700;color:var(--wine);font-size:1.3rem;line-height:1.3}
