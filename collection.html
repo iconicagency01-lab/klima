@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>La Collection — KLIMA</title>
-<meta name="description" content="Découvrez toutes les bougies KLIMA à message caché. Choisissez un message prêt à offrir ou créez le vôtre." />
+<title>Bougies à message caché, la collection — KLIMA</title>
+<meta name="description" content="Bougies à message caché à offrir : amour, amitié, anniversaire. Coulées à la main au Maroc, livraison offerte." />
 <link rel="icon" type="image/png" href="https://res.cloudinary.com/bba7rzw5/image/upload/v1797785977/ff89a3_1.png" />
   <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://klimabougies.com/collection" />
-<meta property="og:title" content="La Collection — KLIMA" />
-<meta property="og:description" content="Découvrez toutes les bougies KLIMA à message caché. Choisissez un message prêt à offrir ou créez le vôtre." />
+<meta property="og:title" content="Bougies à message caché, la collection — KLIMA" />
+<meta property="og:description" content="Bougies à message caché à offrir : amour, amitié, anniversaire. Coulées à la main au Maroc, livraison offerte." />
 <meta property="og:image" content="https://res.cloudinary.com/bba7rzw5/image/upload/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://res.cloudinary.com/bba7rzw5/image/upload/v1797782247/Luxury_Burgundy_Christmas_Product_Display.png" />
@@ -33,16 +33,16 @@
 
 <header class="header">
   <div class="header__inner">
-    <a href="index.html" class="logo">
+    <a href="/" class="logo">
       <img src="https://res.cloudinary.com/bba7rzw5/image/upload/v1794507733/logo_nobg_black.svg" alt="KLIMA" />
     </a>
     <nav class="nav">
-      <a href="collection.html">Boutique</a>
-      <a href="le-secret.html">Le Secret</a>
-      <a href="faq.html">FAQ</a>
+      <a href="/collection">Boutique</a>
+      <a href="/le-secret">Le Secret</a>
+      <a href="/faq">FAQ</a>
     </nav>
     <div class="header__actions">
-      <a href="le-secret.html" class="icon-btn" aria-label="Créer un message">
+      <a href="/le-secret" class="icon-btn" aria-label="Créer un message">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 3 7 0 9-3-2-3-5 0-9z"/><path d="M7 13h10v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-7z"/></svg>
       </a>
     </div>
@@ -70,15 +70,15 @@
       <div>
         <h4>Boutique</h4>
         <ul>
-          <li><a href="collection.html">Toutes les bougies</a></li>
-          <li><a href="le-secret.html">Le Secret</a></li>
-          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="/collection">Toutes les bougies</a></li>
+          <li><a href="/le-secret">Le Secret</a></li>
+          <li><a href="/faq">FAQ</a></li>
         </ul>
       </div>
       <div>
         <h4>Aide</h4>
         <ul>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="/contact">Contact</a></li>
           <li><a href="mailto:contact@klimabougies.com">contact@klimabougies.com</a></li>
           <li><a href="tel:+212688400044">06 88 40 00 44</a></li>
         </ul>
@@ -86,7 +86,7 @@
       <div>
         <h4>KLIMA</h4>
         <ul>
-          <li><a href="notre-histoire.html">Notre histoire</a></li>
+          <li><a href="/notre-histoire">Notre histoire</a></li>
           <li><a href="https://wa.me/212688400044" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
       </div>
@@ -94,9 +94,9 @@
     <div class="footer__bottom">
       <div class="footer__bottom-links">
         <span>© 2026 KLIMA. Tous droits réservés.</span>
-        <a href="politique-de-confidentialite.html">Confidentialité</a>
-        <a href="conditions-generales.html">CGV</a>
-        <a href="politique-de-retour.html">Retours</a>
+        <a href="/politique-de-confidentialite">Confidentialité</a>
+        <a href="/conditions-generales">CGV</a>
+        <a href="/politique-de-retour">Retours</a>
       </div>
       <span>Coulée à la main au Maroc.</span>
     </div>
@@ -125,7 +125,7 @@ const PRODUCTS = [
 const grid = document.getElementById('grid');
 grid.innerHTML = PRODUCTS.map(p => {
   const custom = p.id === 'le-secret';
-  const url = custom ? 'le-secret.html' : `product.html?id=${p.id}`;
+  const url = custom ? '/le-secret' : `/product?id=${p.id}`;
   const img = p.img.replace('f_auto,q_auto/', 'f_auto,q_auto,c_limit,w_700/');
   return `
   <a href="${url}" class="pcard${custom ? ' pcard--custom' : ''}">

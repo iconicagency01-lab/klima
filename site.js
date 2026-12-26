@@ -11,7 +11,7 @@
     actions.appendChild(burger);
     var nav=document.createElement('div');
     nav.className='mobile-nav';nav.id='mobileNav';
-    nav.innerHTML='<button type="button" class="icon-btn mobile-nav__close" aria-label="Fermer le menu">✕</button><a href="collection.html">Boutique</a><a href="le-secret.html">Le Secret</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>';
+    nav.innerHTML='<button type="button" class="icon-btn mobile-nav__close" aria-label="Fermer le menu">✕</button><a href="/collection">Boutique</a><a href="/le-secret">Le Secret</a><a href="/faq">FAQ</a><a href="/contact">Contact</a>';
     document.body.appendChild(nav);
     burger.addEventListener('click',function(){nav.classList.add('is-open');});
     nav.querySelector('button').addEventListener('click',function(){nav.classList.remove('is-open');});

@@ -227,3 +227,20 @@ body.klima-festive .scent-block,body.klima-newyear .scent-block{display:block}
 .tag{align-self:flex-start;display:inline-block;background:var(--blush);color:var(--wine);font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:var(--radius)}
 .how-line{font-size:.95rem;color:var(--ink-soft)}
 .field-hint{font-size:.8rem;color:var(--muted)}
+
+/* Le Secret on phones: visitors from ads reach the text field sooner */
+@media(max-width:900px){
+  .secret-page .product-layout{gap:14px}
+  .secret-page .product-image>img{aspect-ratio:4/3}
+  .secret-page .product-info{gap:8px}
+  .secret-page .breadcrumb{display:none}
+  .secret-page .custom__field{order:1}
+  .secret-page .custom__helper{order:2}
+  .secret-page .preview-box{order:3}
+  .secret-page .builder-intro{order:4;text-align:center}
+  .secret-page .examples{order:5}
+}
+@media(min-width:901px){
+  .secret-page .preview-box{padding:12px}
+  .secret-page .preview-box .candle-stage{max-width:310px}
+}
