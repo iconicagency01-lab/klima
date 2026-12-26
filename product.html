@@ -151,6 +151,15 @@
   </div>
 </main>
 
+<section class="you-may-like">
+  <div class="container" style="max-width:1200px;">
+    <div class="section-head">
+      <h2 class="h-display">Vous aimerez aussi</h2>
+    </div>
+    <div class="related-grid" id="related"></div>
+  </div>
+</section>
+
 <footer class="footer">
   <div class="footer__grid">
     <div>
@@ -245,6 +254,17 @@ if (product) {
   const ld = document.createElement('script'); ld.type = 'application/ld+json';
   ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'Product',name:product.name,description:product.desc,image:product.img,brand:{'@type':'Brand',name:'KLIMA'},offers:{'@type':'Offer',price:product.price,priceCurrency:'MAD',availability:'https://schema.org/InStock',url:pageUrl}});
   document.head.appendChild(ld);
+
+  /* You may also like: Le Secret plus the two next messages in the collection */
+  const others = Object.keys(PRODUCTS).filter(k => k !== 'le-secret');
+  const at = others.indexOf(productId);
+  const picks = ['le-secret', others[(at + 1) % others.length], others[(at + 2) % others.length]].filter(k => k !== productId);
+  document.getElementById('related').innerHTML = picks.map(k => {
+    const p = PRODUCTS[k], custom = k === 'le-secret';
+    return '<a class="related-card" href="' + (custom ? '/le-secret' : '/product?id=' + k) + '">'
+      + '<div class="related-card__media"><img src="' + p.img.replace('f_auto,q_auto/', 'f_auto,q_auto,c_limit,w_400/') + '" alt="' + p.name + '" loading="lazy" width="400" height="432"></div>'
+      + '<div class="related-card__info"><div class="related-card__name">' + (custom ? 'Vos propres mots' : p.name) + '</div><div class="related-card__price">' + p.price + ' DHS</div></div></a>';
+  }).join('');
 
   if (typeof fbq === 'function') {
     fbq('track', 'ViewContent', { content_name: product.name, content_ids: [productId], content_type: 'product', value: product.price, currency: 'MAD' });
