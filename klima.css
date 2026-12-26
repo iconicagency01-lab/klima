@@ -125,7 +125,7 @@ main.section[style]{padding-top:56px!important}
 /* story and steps */
 .story__grid{display:grid;gap:32px;align-items:center}
 @media(min-width:901px){.story__grid{grid-template-columns:1fr 1fr;gap:72px}}
-.story__visual img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius)}
+.story__visual img,video.reveal{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);background:#111}
 .steps{list-style:none;margin-top:24px}
 .steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding-block:14px;border-top:1px solid var(--line)}
 .steps li>span{font-weight:700;color:var(--wine);font-size:1.3rem;line-height:1.3}
@@ -134,6 +134,11 @@ main.section[style]{padding-top:56px!important}
 main.section.product-page{padding-block:20px 64px!important}
 .product-layout{display:grid;gap:24px;align-items:start}
 @media(min-width:901px){.product-layout{grid-template-columns:1.05fr 1fr;gap:64px}.product-image{position:sticky;top:92px}}
+.media{position:relative}
+.media>img,.media>video{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);background:var(--blush)}
+.media>video{position:absolute;inset:0;height:100%;background:#111}
+.media>video[hidden]{display:none}
+.media__btn{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--wax);color:var(--wine);font:600 .875rem/1 'DM Sans',sans-serif;box-shadow:0 2px 10px rgba(40,0,10,.25);cursor:pointer}
 .product-image>img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);background:var(--blush)}
 .product-info{display:flex;flex-direction:column;gap:14px;min-width:0}
 .breadcrumb{font-size:.88rem;color:var(--muted)}
@@ -228,5 +233,29 @@ body.klima-festive .scent-block,body.klima-newyear .scent-block{display:block}
 .how-line{font-size:.95rem;color:var(--ink-soft)}
 .field-hint{font-size:.8rem;color:var(--muted)}
 
+/* Le Secret on phones: full square photo, preview above the field so the keyboard never hides it */
+@media(max-width:900px){
+  .secret-page .header{position:relative}
+  .secret-page .product-layout{gap:14px}
+  .secret-page .product-info{gap:8px}
+  .secret-page .builder-section{gap:8px}
+  .secret-page .preview-box{order:1;padding:8px}
+  .secret-page .preview-box .candle-stage{max-width:240px}
+  .secret-page.is-typing .wa-float{display:none}
+  .secret-page .custom__field{order:2}
+  .secret-page .custom__helper{order:3}
+  .secret-page .builder-intro{order:4;text-align:center}
+  .secret-page .examples{order:5}
+}
+@media(min-width:901px){
+  .secret-page .preview-box{padding:12px}
+  .secret-page .preview-box .candle-stage{max-width:310px}
+}
+
 .bead-arc{position:absolute;inset:0;z-index:4;pointer-events:none}
 .bead-arc .bead{position:absolute}
+/* square candle preview, same size whether or not the keyboard is open */
+@media(max-width:900px){
+  .secret-page .preview-box{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center}
+  .secret-page .preview-box .candle-stage{width:100%;max-width:300px}
+}

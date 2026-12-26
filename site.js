@@ -11,7 +11,7 @@
     actions.appendChild(burger);
     var nav=document.createElement('div');
     nav.className='mobile-nav';nav.id='mobileNav';
-    nav.innerHTML='<button type="button" class="icon-btn mobile-nav__close" aria-label="Fermer le menu">✕</button><a href="collection.html">Boutique</a><a href="le-secret.html">Le Secret</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>';
+    nav.innerHTML='<button type="button" class="icon-btn mobile-nav__close" aria-label="Fermer le menu">✕</button><a href="/collection">Boutique</a><a href="/le-secret">Le Secret</a><a href="/faq">FAQ</a><a href="/contact">Contact</a>';
     document.body.appendChild(nav);
     burger.addEventListener('click',function(){nav.classList.add('is-open');});
     nav.querySelector('button').addEventListener('click',function(){nav.classList.remove('is-open');});
@@ -23,9 +23,48 @@
     ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))found.push(k.slice(4)+'='+q.get(k).slice(0,80));});
     if(q.get('fbclid'))found.push('clic Meta (fbclid)');
     if(document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)found.push('referrer='+h);}
-    if(found.length)localStorage.setItem('klimaSource',found.join(' | '));
+    var isAd=q.get('utm_source')||q.get('utm_campaign')||q.get('fbclid');
+    /* an ad tag is never replaced by a later visit that only has a referrer */
+    if(found.length&&(isAd||!/utm|campaign=|source=|fbclid/.test(localStorage.getItem('klimaSource')||'')))localStorage.setItem('klimaSource',found.join(' | '));
   }catch(e){}
   window.klimaSource=function(){try{return localStorage.getItem('klimaSource')||'direct / inconnu';}catch(e){return 'inconnu';}};
+
+  /* A ready-written WhatsApp confirmation, sent along with each order */
+  window.klimaConfirmLink=function(o){
+    var gift=o.isGift===true, custom=!!o.customMessage;
+    var n=String(o.phone||'').replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'212');
+    var msg=[
+      'Bonjour '+String(o.name||'').trim().split(/\s+/)[0]+' ! 😊','',
+      'Merci pour votre commande et pour votre confiance envers KLIMA.','',
+      'Avant de lancer la préparation de votre bougie, nous souhaitons confirmer avec vous les détails suivants :','',
+      '🕯️ Votre commande',
+      '- Produit : '+(custom?'Le Secret – Bougie personnalisée':o.productName+' – Bougie à message caché'),
+      custom?'- Message : « '+o.customMessage.toUpperCase()+' »':null,
+      '- Quantité : '+o.quantity+(o.quantity>1?' bougies':' bougie'),
+      '- Total à régler '+(gift?'par virement':'à la livraison')+' : '+o.totalPrice+' DH','',
+      '📦 Livraison',
+      '- Destinataire : '+(gift?o.recipientName:o.name),
+      '- Téléphone : '+(gift?o.recipientPhone:o.phone),
+      '- Adresse : '+(gift?o.recipientAddress:o.address),
+      '- Ville : '+(gift?o.recipientCity:o.city),
+      '- Frais de livraison : Offerts',
+      '- Délai estimé : Jusqu\'à 3 jours après confirmation.','',
+      'Si toutes les informations sont correctes, merci de répondre « OUI, JE CONFIRME » afin que nous puissions lancer la préparation de votre bougie.','',
+      'À très bientôt,',
+      'L\'équipe KLIMA'
+    ].filter(function(l){return l!==null;}).join('\n');
+    return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg);
+  };
+
+  /* The reveal video only downloads and plays once it is on screen */
+  document.querySelectorAll('video.reveal').forEach(function(v){
+    function load(){if(!v.getAttribute('src'))v.src=v.getAttribute('data-src');}
+    function play(){load();var p=v.play();if(p)p.catch(function(){v.controls=true;});}
+    v.muted=true;
+    v.addEventListener('click',function(){if(v.paused)play();else v.pause();});
+    if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){load();v.controls=true;return;}
+    new IntersectionObserver(function(e){if(e[0].isIntersecting)play();else v.pause();},{threshold:0.35}).observe(v);
+  });
 
   /* Phone numbers: Moroccan 05/06/07 or an international number */
   var tels=document.querySelectorAll('input[type="tel"]');
