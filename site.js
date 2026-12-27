@@ -82,48 +82,4 @@
     ?'Livraison offerte. Pour le Nouvel An, commandez au plus tard le lundi 28.'
     :'Livraison offerte partout au Maroc';
   if(!bar.parentNode)document.body.insertBefore(bar,document.body.firstChild);
-
-  /* Long words (9 to 13 letters, like ANNIVERSAIRE) are never cut: the beads are squeezed, as on the real candles */
-  var field=document.getElementById('customInput');
-  if(field&&typeof window.renderBeads==='function'){
-    var ids=['top1Row','top2Row','bottom1Row','bottom2Row'];
-    var plan=function(text){
-      var words=text.toUpperCase().replace(/[^A-Z0-9 ]/g,'').split(' ').filter(Boolean);
-      var longest=Math.max.apply(null,words.map(function(w){return w.length;}).concat(0));
-      if(longest<9||longest>13)return null;
-      var lines=[];
-      words.forEach(function(w){
-        var l=lines[lines.length-1];
-        if(l!==undefined&&(l+' '+w).length<=8)lines[lines.length-1]=l+' '+w;else lines.push(w);
-      });
-      if(lines.length>4)return null;
-      var at=0;lines.forEach(function(l,n){if(l.length===longest)at=n;});
-      /* keep the long word on a middle row, where the candle is widest */
-      var slots=lines.length===1?['',lines[0],'','']:lines.length===2?['',lines[0],lines[1],'']
-        :lines.length===3?(at===0?['',lines[0],lines[1],lines[2]]:[lines[0],lines[1],lines[2],'']):lines;
-      var row=0;slots.forEach(function(l,n){if(l.length===longest)row=n;});
-      var room=row===1||row===2?80:68;
-      return {slots:slots,size:Math.min(7.4,(room-(longest-1)*0.5)/longest)};
-    };
-    var straight=window.renderBeads;
-    window.renderBeads=function(text){
-      straight(text);
-      var p=plan(text);
-      ids.forEach(function(id,n){
-        var row=document.getElementById(id);
-        row.style.gap=p?'.5cqw':'';
-        if(!p)return;
-        row.innerHTML=p.slots[n].split('').map(function(c){
-          var s='width:'+p.size.toFixed(2)+'cqw;height:'+p.size.toFixed(2)+'cqw;font-size:'+(p.size*0.6).toFixed(2)+'cqw';
-          return c===' '?'<span class="bead bead--ghost" style="'+s+'">·</span>':'<span class="bead" style="'+s+'">'+c+'</span>';
-        }).join('');
-      });
-    };
-    var tidy=function(){
-      var helper=document.getElementById('lineHelper');
-      if(helper&&plan(field.value)){helper.textContent='Mot long : nous resserrons les perles à la main.';helper.classList.remove('is-tight','is-error');}
-    };
-    field.addEventListener('input',tidy);
-    if(field.value){window.renderBeads(field.value);tidy();}
-  }
 })();

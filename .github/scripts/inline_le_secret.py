@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """le-secret.html is the page the ads land on, so its CSS and shared scripts are
-written into the page itself. Run this after editing klima.css, site.js or
-festive-edition.js."""
+written into the page itself. Run this after editing klima.css, site.js,
+candle.js or festive-edition.js."""
 import pathlib, re
 
 root = pathlib.Path(__file__).resolve().parents[2]
@@ -13,6 +13,7 @@ css = "\n".join(line.strip() for line in css.splitlines() if line.strip())
 page = read("le-secret.html")
 for tag, body in (
     ("css", "<style>\n" + css + "\n</style>"),
+    ("candle", "<script>\n" + read("candle.js").strip() + "\n</script>"),
     ("js", "<script>\n" + read("site.js").strip() + "\n</script>\n<script>\n" + read("festive-edition.js").strip() + "\n</script>"),
 ):
     start, end = f"<!-- inline:{tag} -->", f"<!-- /inline:{tag} -->"
