@@ -63,8 +63,8 @@
     btn.addEventListener('click',function(){
       var on=v.hidden;
       v.hidden=!on;img.style.visibility=on?'hidden':'';
-      btn.firstElementChild.textContent=on?'✕':'▶';
-      btn.querySelector('.media__label').textContent=on?'Fermer':'Voir le message apparaître';
+      btn.classList.toggle('is-playing',on);
+      btn.querySelector('.media__label').textContent=on?'Fermer':'Voir la révélation';
       if(!on){v.pause();return;}
       if(!v.getAttribute('src'))v.src=v.getAttribute('data-src');
       v.muted=true;v.currentTime=0;
