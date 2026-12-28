@@ -331,6 +331,7 @@ function handleOrder(e) {
     } else { throw new Error('Formspree error'); }
   })
   .catch(error => {
+    if (window.klimaRescue) klimaRescue(form, data);
     showToast('Une erreur est survenue. Veuillez réessayer ou nous contacter sur WhatsApp.');
     submitBtn.textContent = 'Confirmer la commande';
     submitBtn.disabled = false;

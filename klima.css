@@ -183,6 +183,8 @@ body.klima-festive .scent-block,body.klima-newyear .scent-block{display:block}
 .payment-note,.reassure-line{font-size:.875rem;color:var(--muted);text-align:center;margin-top:12px}
 .reassure-line{margin-top:2px}
 .payment-note svg{display:none}
+.checkout-form .rescue{width:100%;margin-top:10px;background:#146c43;text-align:center}
+.checkout-form .rescue:hover{background:#0f5434}
 .inline-faq{margin-top:20px}
 .inline-faq h4{display:none}
 .faq-item{border-top:1px solid var(--line);padding-block:14px}
