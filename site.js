@@ -97,8 +97,12 @@
     if(a&&typeof fbq==='function')fbq('track','Contact');
   });
 
-  /* Le Secret has no bar: its price line already says delivery is free */
-  if(document.body.classList.contains('secret-page'))return;
+  /* Le Secret has no bar, and the WhatsApp bubble waits for a scroll so it covers nothing on the first screen */
+  if(document.body.classList.contains('secret-page')){
+    var seen=function(){document.body.classList.toggle('has-scrolled',window.scrollY>200);};
+    window.addEventListener('scroll',seen,{passive:true});seen();
+    return;
+  }
 
   /* Announcement bar. The New Year deadline drops off by itself after 28 December 2026. */
   var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
