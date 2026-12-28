@@ -267,3 +267,22 @@ body.klima-festive .scent-block,body.klima-newyear .scent-block{display:block}
   .secret-page .preview-box{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center}
   .secret-page .preview-box .candle-stage{width:100%;max-width:300px}
 }
+
+/* Le Secret: one job, ordering. Cream header, small photo, nothing that leads away */
+.secret-page .header{position:relative;background:var(--wax)}
+.secret-page .header__inner{height:62px;max-width:1200px}
+.secret-page .header .logo img{filter:none;height:36px;width:auto}
+.header__link{color:var(--wine);font-weight:500;font-size:.95rem;padding:10px 0}
+.secret-page .header :focus-visible{outline-color:var(--wine)}
+.secret-page main.section.product-page{padding-block:4px 36px!important}
+.product-head{text-align:center}
+.product-head .product-title{color:var(--wine)}
+.product-head .how-line{margin:2px 0 4px}
+.product-head .product-price{color:var(--wine)}
+.price-note{font-size:.85rem;color:var(--muted);margin:0}
+.try-title{font-size:1.45rem;text-align:center;color:var(--wine);margin:14px 0 2px}
+.recap{text-align:center;font-size:.9rem;color:var(--ink-soft);overflow-wrap:anywhere}
+.mini-footer{border-top:1px solid var(--line);text-align:center;padding:22px 20px 84px;font-size:.85rem;color:var(--muted)}
+.mini-footer p{margin:0;line-height:2.2}
+.mini-footer a{margin:0 9px;display:inline-block}
+@media(max-width:900px){.secret-page .product-image{width:100%;max-width:270px;margin-inline:auto}}
