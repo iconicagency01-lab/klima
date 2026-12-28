@@ -39,6 +39,25 @@
     return location.origin+'/confirmer#'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   };
 
+  /* If the form service fails, the order can still be sent on WhatsApp, already written */
+  window.klimaRescue=function(form,o){
+    var gift=o.isGift===true,lines=['Bonjour KLIMA, ma commande n\u2019est pas pass\u00e9e sur le site. La voici :',
+      'Produit : '+o.productName];
+    if(o.customMessage)lines.push('Message : '+o.customMessage);
+    lines.push('Quantit\u00e9 : '+o.quantity,'Total : '+o.totalPrice+' DHS','Nom : '+o.name,'T\u00e9l\u00e9phone : '+o.phone);
+    if(gift)lines.push('Cadeau pour : '+o.recipientName,'T\u00e9l\u00e9phone du destinataire : '+o.recipientPhone,
+      'Adresse : '+o.recipientAddress,'Ville : '+o.recipientCity);
+    else lines.push('Adresse : '+o.address,'Ville : '+o.city);
+    var a=form.querySelector('.rescue');
+    if(!a){
+      a=document.createElement('a');a.className='btn rescue';a.target='_blank';a.rel='noopener';
+      a.textContent='Envoyer ma commande sur WhatsApp';
+      form.querySelector('.action-row').insertAdjacentElement('afterend',a);
+    }
+    a.href='https://wa.me/212688400044?text='+encodeURIComponent(lines.join('\n'));
+    a.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+
   /* Candle photo with a "watch" button: the video only downloads when asked for */
   document.querySelectorAll('.media').forEach(function(box){
     var img=box.querySelector('img'),v=box.querySelector('video'),btn=box.querySelector('.media__btn');
@@ -69,6 +88,10 @@
   /* Meta Pixel: checkout started, WhatsApp contact */
   var started=false,form=document.getElementById('orderForm');
   if(form)form.addEventListener('focusin',function(){if(!started&&typeof fbq==='function'){started=true;fbq('track','InitiateCheckout');}});
+  var customized=false;
+  document.addEventListener('input',function(e){
+    if(!customized&&e.target.id==='customInput'&&e.target.value.trim()&&typeof fbq==='function'){customized=true;fbq('track','CustomizeProduct');}
+  });
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');
     if(a&&typeof fbq==='function')fbq('track','Contact');
