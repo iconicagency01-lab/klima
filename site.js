@@ -97,9 +97,6 @@
     if(a&&typeof fbq==='function')fbq('track','Contact');
   });
 
-  /* Le Secret has no bar: its price line already says delivery is free */
-  if(document.body.classList.contains('secret-page'))return;
-
   /* Announcement bar. The New Year deadline drops off by itself after 28 December 2026. */
   var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   var bar=document.getElementById('klima-bar')||document.createElement('p');
