@@ -7,7 +7,7 @@
   var IDS=['top1Row','top2Row','bottom1Row','bottom2Row'];
   var MAX_WORD=13;
   function words(text){
-    return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,'').split(' ').filter(Boolean);
+    return String(text).replace(/[\u0152\u0153]/g,'OE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,'').split(' ').filter(Boolean);
   }
   function pack(list,cap){
     var lines=[];

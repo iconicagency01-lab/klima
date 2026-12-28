@@ -283,10 +283,12 @@ const lineHelper = document.getElementById('lineHelper');
 
 customInput.addEventListener('keydown', (e) => {
   if (e.key === ' ') return;
-  if (e.key.length === 1 && !/[a-zA-Z0-9]/.test(e.key)) e.preventDefault();
+  /* accented letters are allowed here: they become plain letters below */
+  if (e.key.length === 1 && !/^[a-zA-Z0-9\u00C0-\u00FF\u0152\u0153]$/.test(e.key)) e.preventDefault();
 });
 
 customInput.addEventListener('input', () => {
+  customInput.value = customInput.value.replace(/[\u0152\u0153]/g, 'OE').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]/g, '');
   renderBeads(customInput.value);
   klimaHelper(lineHelper, customInput.value);
 });
